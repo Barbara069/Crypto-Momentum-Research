@@ -1,0 +1,24 @@
+# Local credentials and environments
+.env
+.env.*
+!.env.example
+*credentials_local*
+*secret*
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+# Raw/validated market observations and runtime checkpoints stay local
+**/data/raw/
+**/data/validated/
+**/data/checkpoints/
+*.parquet
+*.pkl
+*.pickle
+# Notebook/rendering scratch files
+.mplcache/
+*.aux
+*.log
+*.out
+*.toc

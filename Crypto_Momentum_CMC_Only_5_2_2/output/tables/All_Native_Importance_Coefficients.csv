@@ -1,0 +1,673 @@
+horizon,model,feature,importance_type,value
+D1,Random Forest,return_1w,native_impurity,0.0989757727957641
+D1,Random Forest,return_3w,native_impurity,0.03302885984198237
+D1,Random Forest,return_12w,native_impurity,0.03707403709427126
+D1,Random Forest,return_26w,native_impurity,0.018066494309333055
+D1,Random Forest,volatility_60d,native_impurity,0.5635490572960506
+D1,Random Forest,log_volume_30d,native_impurity,0.06962210875472918
+D1,Random Forest,log_weekly_market_cap,native_impurity,0.16113699777576754
+D1,Random Forest,market_cap_change_4w,native_impurity,0.018546672132101885
+D1,Decision Tree,return_1w,native_impurity,0.11256377958797706
+D1,Decision Tree,return_3w,native_impurity,0.0
+D1,Decision Tree,return_12w,native_impurity,0.0
+D1,Decision Tree,return_26w,native_impurity,0.0
+D1,Decision Tree,volatility_60d,native_impurity,0.6661189406352983
+D1,Decision Tree,log_volume_30d,native_impurity,0.17003034681823348
+D1,Decision Tree,log_weekly_market_cap,native_impurity,0.05128693295849116
+D1,Decision Tree,market_cap_change_4w,native_impurity,0.0
+D1,XGBoost,return_1w,native_gain,0.10923954099416733
+D1,XGBoost,return_3w,native_gain,0.09024665504693985
+D1,XGBoost,return_12w,native_gain,0.09194095432758331
+D1,XGBoost,return_26w,native_gain,0.0844687819480896
+D1,XGBoost,volatility_60d,native_gain,0.284099280834198
+D1,XGBoost,log_volume_30d,native_gain,0.10923054814338684
+D1,XGBoost,log_weekly_market_cap,native_gain,0.14182421565055847
+D1,XGBoost,market_cap_change_4w,native_gain,0.08895008265972137
+D1,LightGBM,return_1w,native_gain,178.18951639533043
+D1,LightGBM,return_3w,native_gain,65.70039731264114
+D1,LightGBM,return_12w,native_gain,71.93491113185883
+D1,LightGBM,return_26w,native_gain,67.65913146734238
+D1,LightGBM,volatility_60d,native_gain,437.28895032405853
+D1,LightGBM,log_volume_30d,native_gain,79.75689101219177
+D1,LightGBM,log_weekly_market_cap,native_gain,192.72672128677368
+D1,LightGBM,market_cap_change_4w,native_gain,77.031842648983
+D1,Ridge,return_1w,standardized_coefficient,-0.004330080629923619
+D1,Ridge,return_3w,standardized_coefficient,0.0015335524527256255
+D1,Ridge,return_12w,standardized_coefficient,0.0015969110403030076
+D1,Ridge,return_26w,standardized_coefficient,-0.000175907468021706
+D1,Ridge,volatility_60d,standardized_coefficient,-0.0026096122659144375
+D1,Ridge,log_volume_30d,standardized_coefficient,-0.00424203000763563
+D1,Ridge,log_weekly_market_cap,standardized_coefficient,0.012817052323332781
+D1,Ridge,market_cap_change_4w,standardized_coefficient,-0.005394456053615185
+D1,Linear Regression,return_1w,standardized_coefficient,-0.004330782598821005
+D1,Linear Regression,return_3w,standardized_coefficient,0.0015345620042755254
+D1,Linear Regression,return_12w,standardized_coefficient,0.001597038011118725
+D1,Linear Regression,return_26w,standardized_coefficient,-0.00017591263605024765
+D1,Linear Regression,volatility_60d,standardized_coefficient,-0.0026097835311398305
+D1,Linear Regression,log_volume_30d,standardized_coefficient,-0.00424517299010383
+D1,Linear Regression,log_weekly_market_cap,standardized_coefficient,0.012820524314369718
+D1,Linear Regression,market_cap_change_4w,standardized_coefficient,-0.005395430961257573
+D1,LASSO,return_1w,standardized_coefficient,-0.002773856258597623
+D1,LASSO,return_3w,standardized_coefficient,-0.0
+D1,LASSO,return_12w,standardized_coefficient,0.00045139124734226927
+D1,LASSO,return_26w,standardized_coefficient,-0.0
+D1,LASSO,volatility_60d,standardized_coefficient,-0.0015938098618164067
+D1,LASSO,log_volume_30d,standardized_coefficient,-0.0
+D1,LASSO,log_weekly_market_cap,standardized_coefficient,0.008273988852737233
+D1,LASSO,market_cap_change_4w,standardized_coefficient,-0.0035536537248928
+D3,LightGBM,return_1w,native_gain,268.5470432937145
+D3,LightGBM,return_3w,native_gain,209.24124903976917
+D3,LightGBM,return_12w,native_gain,236.41221609711647
+D3,LightGBM,return_26w,native_gain,282.40825775265694
+D3,LightGBM,volatility_60d,native_gain,781.7007947564125
+D3,LightGBM,log_volume_30d,native_gain,288.9596012830734
+D3,LightGBM,log_weekly_market_cap,native_gain,434.17041569948196
+D3,LightGBM,market_cap_change_4w,native_gain,277.79010075330734
+D3,XGBoost,return_1w,native_gain,0.1132461354136467
+D3,XGBoost,return_3w,native_gain,0.10114599764347076
+D3,XGBoost,return_12w,native_gain,0.08934556692838669
+D3,XGBoost,return_26w,native_gain,0.09675198048353195
+D3,XGBoost,volatility_60d,native_gain,0.2615112364292145
+D3,XGBoost,log_volume_30d,native_gain,0.10498234629631042
+D3,XGBoost,log_weekly_market_cap,native_gain,0.14357034862041473
+D3,XGBoost,market_cap_change_4w,native_gain,0.08944635093212128
+D3,Random Forest,return_1w,native_impurity,0.08582151452444124
+D3,Random Forest,return_3w,native_impurity,0.055419405310359694
+D3,Random Forest,return_12w,native_impurity,0.06162066318368286
+D3,Random Forest,return_26w,native_impurity,0.07259384416513422
+D3,Random Forest,volatility_60d,native_impurity,0.4147212492217349
+D3,Random Forest,log_volume_30d,native_impurity,0.08242287126793223
+D3,Random Forest,log_weekly_market_cap,native_impurity,0.16714813578881094
+D3,Random Forest,market_cap_change_4w,native_impurity,0.06025231653790382
+D3,Decision Tree,return_1w,native_impurity,0.0
+D3,Decision Tree,return_3w,native_impurity,0.0
+D3,Decision Tree,return_12w,native_impurity,0.0
+D3,Decision Tree,return_26w,native_impurity,0.0
+D3,Decision Tree,volatility_60d,native_impurity,0.8306274284025462
+D3,Decision Tree,log_volume_30d,native_impurity,0.1693725715974538
+D3,Decision Tree,log_weekly_market_cap,native_impurity,0.0
+D3,Decision Tree,market_cap_change_4w,native_impurity,0.0
+D3,Linear Regression,return_1w,standardized_coefficient,-0.004137230070218151
+D3,Linear Regression,return_3w,standardized_coefficient,0.001722824942978114
+D3,Linear Regression,return_12w,standardized_coefficient,0.001803600644651455
+D3,Linear Regression,return_26w,standardized_coefficient,-0.0014176530058891198
+D3,Linear Regression,volatility_60d,standardized_coefficient,-0.004000984601577063
+D3,Linear Regression,log_volume_30d,standardized_coefficient,-0.004793717336395114
+D3,Linear Regression,log_weekly_market_cap,standardized_coefficient,0.01568620717050119
+D3,Linear Regression,market_cap_change_4w,standardized_coefficient,-0.006552993956127342
+D3,Ridge,return_1w,standardized_coefficient,-0.004137222837320445
+D3,Ridge,return_3w,standardized_coefficient,0.0017228137845575666
+D3,Ridge,return_12w,standardized_coefficient,0.0018035991204401855
+D3,Ridge,return_26w,standardized_coefficient,-0.0014176521426163514
+D3,Ridge,volatility_60d,standardized_coefficient,-0.004000981998770312
+D3,Ridge,log_volume_30d,standardized_coefficient,-0.004793679629380879
+D3,Ridge,log_weekly_market_cap,standardized_coefficient,0.015686165281148506
+D3,Ridge,market_cap_change_4w,standardized_coefficient,-0.006552982585845883
+D3,LASSO,return_1w,standardized_coefficient,-0.002494966413929707
+D3,LASSO,return_3w,standardized_coefficient,-0.0
+D3,LASSO,return_12w,standardized_coefficient,0.0006145390240991418
+D3,LASSO,return_26w,standardized_coefficient,-0.0004037508700094319
+D3,LASSO,volatility_60d,standardized_coefficient,-0.00301116101110672
+D3,LASSO,log_volume_30d,standardized_coefficient,-0.0
+D3,LASSO,log_weekly_market_cap,standardized_coefficient,0.010679913436217775
+D3,LASSO,market_cap_change_4w,standardized_coefficient,-0.0045949705910521945
+D5,Decision Tree,return_1w,native_impurity,0.0
+D5,Decision Tree,return_3w,native_impurity,0.14315338687266857
+D5,Decision Tree,return_12w,native_impurity,0.026041688602358327
+D5,Decision Tree,return_26w,native_impurity,0.07639799542973719
+D5,Decision Tree,volatility_60d,native_impurity,0.4824285426353121
+D5,Decision Tree,log_volume_30d,native_impurity,0.04150834619932789
+D5,Decision Tree,log_weekly_market_cap,native_impurity,0.2040195688985316
+D5,Decision Tree,market_cap_change_4w,native_impurity,0.026450471362064274
+D5,LightGBM,return_1w,native_gain,171.4654803276062
+D5,LightGBM,return_3w,native_gain,284.62514889240265
+D5,LightGBM,return_12w,native_gain,182.16295051574707
+D5,LightGBM,return_26w,native_gain,196.07362031936646
+D5,LightGBM,volatility_60d,native_gain,909.9888896942139
+D5,LightGBM,log_volume_30d,native_gain,172.32153964042664
+D5,LightGBM,log_weekly_market_cap,native_gain,448.8804123401642
+D5,LightGBM,market_cap_change_4w,native_gain,175.0546600818634
+D5,XGBoost,return_1w,native_gain,0.10196048766374588
+D5,XGBoost,return_3w,native_gain,0.11045949906110764
+D5,XGBoost,return_12w,native_gain,0.10041211545467377
+D5,XGBoost,return_26w,native_gain,0.09860414266586304
+D5,XGBoost,volatility_60d,native_gain,0.2535373270511627
+D5,XGBoost,log_volume_30d,native_gain,0.10197213292121887
+D5,XGBoost,log_weekly_market_cap,native_gain,0.13558487594127655
+D5,XGBoost,market_cap_change_4w,native_gain,0.09746942669153214
+D5,Random Forest,return_1w,native_impurity,0.05438933483602019
+D5,Random Forest,return_3w,native_impurity,0.07999267292267077
+D5,Random Forest,return_12w,native_impurity,0.06952983174779288
+D5,Random Forest,return_26w,native_impurity,0.08001446873628854
+D5,Random Forest,volatility_60d,native_impurity,0.3986480770882052
+D5,Random Forest,log_volume_30d,native_impurity,0.08177419459431294
+D5,Random Forest,log_weekly_market_cap,native_impurity,0.17311694039703202
+D5,Random Forest,market_cap_change_4w,native_impurity,0.06253447967767747
+D5,Ridge,return_1w,standardized_coefficient,-0.005233089245736983
+D5,Ridge,return_3w,standardized_coefficient,0.002384485043121084
+D5,Ridge,return_12w,standardized_coefficient,0.0016025887382154242
+D5,Ridge,return_26w,standardized_coefficient,-0.0009147718295291813
+D5,Ridge,volatility_60d,standardized_coefficient,-0.004918014484438205
+D5,Ridge,log_volume_30d,standardized_coefficient,-0.004997487513048978
+D5,Ridge,log_weekly_market_cap,standardized_coefficient,0.017085635683154958
+D5,Ridge,market_cap_change_4w,standardized_coefficient,-0.00860039183926909
+D5,Linear Regression,return_1w,standardized_coefficient,-0.005242595339002646
+D5,Linear Regression,return_3w,standardized_coefficient,0.002399487717740063
+D5,Linear Regression,return_12w,standardized_coefficient,0.001604111452625732
+D5,Linear Regression,return_26w,standardized_coefficient,-0.0009152524677131858
+D5,Linear Regression,volatility_60d,standardized_coefficient,-0.004921202738143717
+D5,Linear Regression,log_volume_30d,standardized_coefficient,-0.005038144215966243
+D5,Linear Regression,log_weekly_market_cap,standardized_coefficient,0.017130937634497384
+D5,Linear Regression,market_cap_change_4w,standardized_coefficient,-0.008615213822527347
+D5,LASSO,return_1w,standardized_coefficient,-0.0032870647145002443
+D5,LASSO,return_3w,standardized_coefficient,-0.0
+D5,LASSO,return_12w,standardized_coefficient,0.0004210276277149383
+D5,LASSO,return_26w,standardized_coefficient,-0.0
+D5,LASSO,volatility_60d,standardized_coefficient,-0.003917964436933621
+D5,LASSO,log_volume_30d,standardized_coefficient,-0.0
+D5,LASSO,log_weekly_market_cap,standardized_coefficient,0.011937194979740898
+D5,LASSO,market_cap_change_4w,standardized_coefficient,-0.006289372575695265
+D10,Decision Tree,return_1w,native_impurity,0.0
+D10,Decision Tree,return_3w,native_impurity,0.09186385741906897
+D10,Decision Tree,return_12w,native_impurity,0.05279139476908411
+D10,Decision Tree,return_26w,native_impurity,0.08365580272518627
+D10,Decision Tree,volatility_60d,native_impurity,0.43649229732600553
+D10,Decision Tree,log_volume_30d,native_impurity,0.042615977224156734
+D10,Decision Tree,log_weekly_market_cap,native_impurity,0.22802688163732
+D10,Decision Tree,market_cap_change_4w,native_impurity,0.06455378889917839
+D10,Random Forest,return_1w,native_impurity,0.01629804156788218
+D10,Random Forest,return_3w,native_impurity,0.07941973405047693
+D10,Random Forest,return_12w,native_impurity,0.07386755839754043
+D10,Random Forest,return_26w,native_impurity,0.09288398521906188
+D10,Random Forest,volatility_60d,native_impurity,0.39465543086987315
+D10,Random Forest,log_volume_30d,native_impurity,0.090619532812351
+D10,Random Forest,log_weekly_market_cap,native_impurity,0.1815210446830705
+D10,Random Forest,market_cap_change_4w,native_impurity,0.07073467239974394
+D10,LightGBM,return_1w,native_gain,111.44520092010498
+D10,LightGBM,return_3w,native_gain,392.0292603969574
+D10,LightGBM,return_12w,native_gain,368.41768968105316
+D10,LightGBM,return_26w,native_gain,376.4356806278229
+D10,LightGBM,volatility_60d,native_gain,1265.3127779960632
+D10,LightGBM,log_volume_30d,native_gain,269.76902186870575
+D10,LightGBM,log_weekly_market_cap,native_gain,665.6320893764496
+D10,LightGBM,market_cap_change_4w,native_gain,305.8370215892792
+D10,XGBoost,return_1w,native_gain,0.07595129311084747
+D10,XGBoost,return_3w,native_gain,0.10773872584104538
+D10,XGBoost,return_12w,native_gain,0.10200981050729752
+D10,XGBoost,return_26w,native_gain,0.1333623081445694
+D10,XGBoost,volatility_60d,native_gain,0.24195435643196106
+D10,XGBoost,log_volume_30d,native_gain,0.08906153589487076
+D10,XGBoost,log_weekly_market_cap,native_gain,0.16019563376903534
+D10,XGBoost,market_cap_change_4w,native_gain,0.08972631394863129
+D10,Ridge,return_1w,standardized_coefficient,-0.0040913724445576635
+D10,Ridge,return_3w,standardized_coefficient,0.0034926302054270157
+D10,Ridge,return_12w,standardized_coefficient,0.0015462322292521754
+D10,Ridge,return_26w,standardized_coefficient,-0.0006946500222825232
+D10,Ridge,volatility_60d,standardized_coefficient,-0.006132149821993658
+D10,Ridge,log_volume_30d,standardized_coefficient,-0.006858194197877265
+D10,Ridge,log_weekly_market_cap,standardized_coefficient,0.020969462942969298
+D10,Ridge,market_cap_change_4w,standardized_coefficient,-0.012217445367650688
+D10,Linear Regression,return_1w,standardized_coefficient,-0.0040913825590516125
+D10,Linear Regression,return_3w,standardized_coefficient,0.0034926493263004576
+D10,Linear Regression,return_12w,standardized_coefficient,0.0015462338584381905
+D10,Linear Regression,return_26w,standardized_coefficient,-0.0006946503075449502
+D10,Linear Regression,volatility_60d,standardized_coefficient,-0.006132153787393989
+D10,Linear Regression,log_volume_30d,standardized_coefficient,-0.00685824588149171
+D10,Linear Regression,log_weekly_market_cap,standardized_coefficient,0.0209695201178214
+D10,Linear Regression,market_cap_change_4w,standardized_coefficient,-0.012217465474450512
+D10,LASSO,return_1w,standardized_coefficient,-0.0016314116032040086
+D10,LASSO,return_3w,standardized_coefficient,0.0
+D10,LASSO,return_12w,standardized_coefficient,0.00038008472411319143
+D10,LASSO,return_26w,standardized_coefficient,-0.0
+D10,LASSO,volatility_60d,standardized_coefficient,-0.005101841516322909
+D10,LASSO,log_volume_30d,standardized_coefficient,-0.0011596551371051034
+D10,LASSO,log_weekly_market_cap,standardized_coefficient,0.015253829518012381
+D10,LASSO,market_cap_change_4w,standardized_coefficient,-0.009294153212982765
+W1,Random Forest,return_1w,native_impurity,0.07208290323257466
+W1,Random Forest,return_3w,native_impurity,0.0578853930683872
+W1,Random Forest,return_12w,native_impurity,0.07715777628318199
+W1,Random Forest,return_26w,native_impurity,0.051778133757076655
+W1,Random Forest,volatility_60d,native_impurity,0.510796642039394
+W1,Random Forest,log_volume_30d,native_impurity,0.05055339195100167
+W1,Random Forest,log_weekly_market_cap,native_impurity,0.1409990879301845
+W1,Random Forest,market_cap_change_4w,native_impurity,0.03874667173819947
+W1,XGBoost,return_1w,native_gain,0.10368362069129944
+W1,XGBoost,return_3w,native_gain,0.12015210092067719
+W1,XGBoost,return_12w,native_gain,0.11070193350315094
+W1,XGBoost,return_26w,native_gain,0.10248258709907532
+W1,XGBoost,volatility_60d,native_gain,0.2297319918870926
+W1,XGBoost,log_volume_30d,native_gain,0.09878227859735489
+W1,XGBoost,log_weekly_market_cap,native_gain,0.13096514344215393
+W1,XGBoost,market_cap_change_4w,native_gain,0.10350031405687332
+W1,LightGBM,return_1w,native_gain,43.61202125251293
+W1,LightGBM,return_3w,native_gain,82.33898651599884
+W1,LightGBM,return_12w,native_gain,66.7761147916317
+W1,LightGBM,return_26w,native_gain,52.1234490275383
+W1,LightGBM,volatility_60d,native_gain,179.8242495059967
+W1,LightGBM,log_volume_30d,native_gain,35.19443669915199
+W1,LightGBM,log_weekly_market_cap,native_gain,83.38488119840622
+W1,LightGBM,market_cap_change_4w,native_gain,56.550035148859024
+W1,Decision Tree,return_1w,native_impurity,0.0
+W1,Decision Tree,return_3w,native_impurity,0.08915468133274444
+W1,Decision Tree,return_12w,native_impurity,0.0700307488546865
+W1,Decision Tree,return_26w,native_impurity,0.06258810636792651
+W1,Decision Tree,volatility_60d,native_impurity,0.670912418562205
+W1,Decision Tree,log_volume_30d,native_impurity,0.0
+W1,Decision Tree,log_weekly_market_cap,native_impurity,0.1073140448824376
+W1,Decision Tree,market_cap_change_4w,native_impurity,0.0
+W1,Ridge,return_1w,standardized_coefficient,-0.002943571444901625
+W1,Ridge,return_3w,standardized_coefficient,0.00022662581036242933
+W1,Ridge,return_12w,standardized_coefficient,0.0022251007016835457
+W1,Ridge,return_26w,standardized_coefficient,-0.002457972392938828
+W1,Ridge,volatility_60d,standardized_coefficient,-0.0052158351556873895
+W1,Ridge,log_volume_30d,standardized_coefficient,-0.006557405950397072
+W1,Ridge,log_weekly_market_cap,standardized_coefficient,0.018635523687728778
+W1,Ridge,market_cap_change_4w,standardized_coefficient,-0.009497751947776882
+W1,Linear Regression,return_1w,standardized_coefficient,-0.0029463809931555896
+W1,Linear Regression,return_3w,standardized_coefficient,0.0002318037922228477
+W1,Linear Regression,return_12w,standardized_coefficient,0.00222643220042207
+W1,Linear Regression,return_26w,standardized_coefficient,-0.002459008027436183
+W1,Linear Regression,volatility_60d,standardized_coefficient,-0.005218181580481225
+W1,Linear Regression,log_volume_30d,standardized_coefficient,-0.006590090627948956
+W1,Linear Regression,log_weekly_market_cap,standardized_coefficient,0.018671574270493322
+W1,Linear Regression,market_cap_change_4w,standardized_coefficient,-0.00950554291362879
+W1,LASSO,return_1w,standardized_coefficient,-0.002038794412426877
+W1,LASSO,return_3w,standardized_coefficient,-0.0
+W1,LASSO,return_12w,standardized_coefficient,0.0010391181893113749
+W1,LASSO,return_26w,standardized_coefficient,-0.001435140473050542
+W1,LASSO,volatility_60d,standardized_coefficient,-0.0042489760199164416
+W1,LASSO,log_volume_30d,standardized_coefficient,-0.0009120922796680868
+W1,LASSO,log_weekly_market_cap,standardized_coefficient,0.012915498560332372
+W1,LASSO,market_cap_change_4w,standardized_coefficient,-0.008325416134494978
+W2,Random Forest,return_1w,native_impurity,0.02702222650651647
+W2,Random Forest,return_3w,native_impurity,0.042746291091668435
+W2,Random Forest,return_12w,native_impurity,0.10349967581498282
+W2,Random Forest,return_26w,native_impurity,0.07711849405566804
+W2,Random Forest,volatility_60d,native_impurity,0.5095913608759676
+W2,Random Forest,log_volume_30d,native_impurity,0.05364693067461319
+W2,Random Forest,log_weekly_market_cap,native_impurity,0.16380091154290669
+W2,Random Forest,market_cap_change_4w,native_impurity,0.022574109437676827
+W2,XGBoost,return_1w,native_gain,0.07914836704730988
+W2,XGBoost,return_3w,native_gain,0.09257450699806213
+W2,XGBoost,return_12w,native_gain,0.11642272770404816
+W2,XGBoost,return_26w,native_gain,0.12567292153835297
+W2,XGBoost,volatility_60d,native_gain,0.24285881221294403
+W2,XGBoost,log_volume_30d,native_gain,0.1122756078839302
+W2,XGBoost,log_weekly_market_cap,native_gain,0.13233749568462372
+W2,XGBoost,market_cap_change_4w,native_gain,0.0987095981836319
+W2,LightGBM,return_1w,native_gain,29.254194885492325
+W2,LightGBM,return_3w,native_gain,72.98104226589203
+W2,LightGBM,return_12w,native_gain,110.91587918996811
+W2,LightGBM,return_26w,native_gain,91.49556910991669
+W2,LightGBM,volatility_60d,native_gain,237.8755067884922
+W2,LightGBM,log_volume_30d,native_gain,43.92476925253868
+W2,LightGBM,log_weekly_market_cap,native_gain,134.93684896826744
+W2,LightGBM,market_cap_change_4w,native_gain,38.72653087973595
+W2,Decision Tree,return_1w,native_impurity,0.0
+W2,Decision Tree,return_3w,native_impurity,0.0
+W2,Decision Tree,return_12w,native_impurity,0.0
+W2,Decision Tree,return_26w,native_impurity,0.0
+W2,Decision Tree,volatility_60d,native_impurity,0.8356958131419892
+W2,Decision Tree,log_volume_30d,native_impurity,0.0
+W2,Decision Tree,log_weekly_market_cap,native_impurity,0.16430418685801088
+W2,Decision Tree,market_cap_change_4w,native_impurity,0.0
+W2,Ridge,return_1w,standardized_coefficient,-1.5128822422241577e-05
+W2,Ridge,return_3w,standardized_coefficient,-0.001958415399552397
+W2,Ridge,return_12w,standardized_coefficient,0.0026891226802180476
+W2,Ridge,return_26w,standardized_coefficient,-0.0012512972473422467
+W2,Ridge,volatility_60d,standardized_coefficient,-0.006307018055835218
+W2,Ridge,log_volume_30d,standardized_coefficient,-0.009177746925594117
+W2,Ridge,log_weekly_market_cap,standardized_coefficient,0.023685520250521785
+W2,Ridge,market_cap_change_4w,standardized_coefficient,-0.009720181908025939
+W2,Linear Regression,return_1w,standardized_coefficient,-5.30003186458085e-06
+W2,Linear Regression,return_3w,standardized_coefficient,-0.0019475407587126068
+W2,Linear Regression,return_12w,standardized_coefficient,0.002702799582615941
+W2,Linear Regression,return_26w,standardized_coefficient,-0.0012554182231386394
+W2,Linear Regression,volatility_60d,standardized_coefficient,-0.00633650022534337
+W2,Linear Regression,log_volume_30d,standardized_coefficient,-0.009611367132896403
+W2,Linear Regression,log_weekly_market_cap,standardized_coefficient,0.024159907548448097
+W2,Linear Regression,market_cap_change_4w,standardized_coefficient,-0.00978378574699818
+W2,LASSO,return_1w,standardized_coefficient,-0.0
+W2,LASSO,return_3w,standardized_coefficient,-0.0012651062816339174
+W2,LASSO,return_12w,standardized_coefficient,0.0015296813652965076
+W2,LASSO,return_26w,standardized_coefficient,-0.00022936312689591455
+W2,LASSO,volatility_60d,standardized_coefficient,-0.0053699941019159595
+W2,LASSO,log_volume_30d,standardized_coefficient,-0.003863822298574191
+W2,LASSO,log_weekly_market_cap,standardized_coefficient,0.018318532224737394
+W2,LASSO,market_cap_change_4w,standardized_coefficient,-0.008993731385451136
+W4,XGBoost,return_1w,native_gain,0.09114391356706619
+W4,XGBoost,return_3w,native_gain,0.06414476037025452
+W4,XGBoost,return_12w,native_gain,0.13100503385066986
+W4,XGBoost,return_26w,native_gain,0.1229127049446106
+W4,XGBoost,volatility_60d,native_gain,0.24398395419120789
+W4,XGBoost,log_volume_30d,native_gain,0.11171883344650269
+W4,XGBoost,log_weekly_market_cap,native_gain,0.13733552396297455
+W4,XGBoost,market_cap_change_4w,native_gain,0.09775526076555252
+W4,Random Forest,return_1w,native_impurity,0.007910031520896317
+W4,Random Forest,return_3w,native_impurity,0.007583565856006523
+W4,Random Forest,return_12w,native_impurity,0.12061067800773434
+W4,Random Forest,return_26w,native_impurity,0.10807421705342726
+W4,Random Forest,volatility_60d,native_impurity,0.5100178313421877
+W4,Random Forest,log_volume_30d,native_impurity,0.04450171118812957
+W4,Random Forest,log_weekly_market_cap,native_impurity,0.18799732293897223
+W4,Random Forest,market_cap_change_4w,native_impurity,0.013304642092646118
+W4,LightGBM,return_1w,native_gain,33.33280700445175
+W4,LightGBM,return_3w,native_gain,25.846147000789642
+W4,LightGBM,return_12w,native_gain,151.25104278326035
+W4,LightGBM,return_26w,native_gain,104.39561718702316
+W4,LightGBM,volatility_60d,native_gain,372.13250052928925
+W4,LightGBM,log_volume_30d,native_gain,83.26510679721832
+W4,LightGBM,log_weekly_market_cap,native_gain,230.06985890865326
+W4,LightGBM,market_cap_change_4w,native_gain,64.18903249502182
+W4,Ridge,return_1w,standardized_coefficient,0.002160244896023943
+W4,Ridge,return_3w,standardized_coefficient,-0.005436961794463112
+W4,Ridge,return_12w,standardized_coefficient,3.737967085046197e-05
+W4,Ridge,return_26w,standardized_coefficient,-0.002341538845522037
+W4,Ridge,volatility_60d,standardized_coefficient,-0.007765932206037186
+W4,Ridge,log_volume_30d,standardized_coefficient,-0.009529559440364523
+W4,Ridge,log_weekly_market_cap,standardized_coefficient,0.028153053127251925
+W4,Ridge,market_cap_change_4w,standardized_coefficient,-0.011897823011053183
+W4,Linear Regression,return_1w,standardized_coefficient,0.002204262187114166
+W4,Linear Regression,return_3w,standardized_coefficient,-0.005465984504761346
+W4,Linear Regression,return_12w,standardized_coefficient,3.8716378524765135e-05
+W4,Linear Regression,return_26w,standardized_coefficient,-0.002349539288714368
+W4,Linear Regression,volatility_60d,standardized_coefficient,-0.007801285087278595
+W4,Linear Regression,log_volume_30d,standardized_coefficient,-0.01003228118360996
+W4,Linear Regression,log_weekly_market_cap,standardized_coefficient,0.028708976574355803
+W4,Linear Regression,market_cap_change_4w,standardized_coefficient,-0.01195569648816229
+W4,LASSO,return_1w,standardized_coefficient,0.0
+W4,LASSO,return_3w,standardized_coefficient,-0.003237668980132539
+W4,LASSO,return_12w,standardized_coefficient,-0.0
+W4,LASSO,return_26w,standardized_coefficient,-0.001417108228401408
+W4,LASSO,volatility_60d,standardized_coefficient,-0.0068835735250444225
+W4,LASSO,log_volume_30d,standardized_coefficient,-0.00406894720766626
+W4,LASSO,log_weekly_market_cap,standardized_coefficient,0.022644457528678167
+W4,LASSO,market_cap_change_4w,standardized_coefficient,-0.011841365223006477
+W4,Decision Tree,return_1w,native_impurity,0.0
+W4,Decision Tree,return_3w,native_impurity,0.0
+W4,Decision Tree,return_12w,native_impurity,0.09801385089091623
+W4,Decision Tree,return_26w,native_impurity,0.1971242475685804
+W4,Decision Tree,volatility_60d,native_impurity,0.4738881859534878
+W4,Decision Tree,log_volume_30d,native_impurity,0.0
+W4,Decision Tree,log_weekly_market_cap,native_impurity,0.2309737155870156
+W4,Decision Tree,market_cap_change_4w,native_impurity,0.0
+W8,LightGBM,return_1w,native_gain,26.522397935390472
+W8,LightGBM,return_3w,native_gain,26.68380218744278
+W8,LightGBM,return_12w,native_gain,102.59927237033844
+W8,LightGBM,return_26w,native_gain,135.60261476039886
+W8,LightGBM,volatility_60d,native_gain,439.74821186065674
+W8,LightGBM,log_volume_30d,native_gain,126.74067378044128
+W8,LightGBM,log_weekly_market_cap,native_gain,323.81753063201904
+W8,LightGBM,market_cap_change_4w,native_gain,102.4587761759758
+W8,Random Forest,return_1w,native_impurity,0.014064415585080281
+W8,Random Forest,return_3w,native_impurity,0.021382930719453675
+W8,Random Forest,return_12w,native_impurity,0.10202406038637059
+W8,Random Forest,return_26w,native_impurity,0.08427658573414444
+W8,Random Forest,volatility_60d,native_impurity,0.38656484104246297
+W8,Random Forest,log_volume_30d,native_impurity,0.10597650136699062
+W8,Random Forest,log_weekly_market_cap,native_impurity,0.2248991764306472
+W8,Random Forest,market_cap_change_4w,native_impurity,0.06081148873485032
+W8,XGBoost,return_1w,native_gain,0.07686495780944824
+W8,XGBoost,return_3w,native_gain,0.09323818236589432
+W8,XGBoost,return_12w,native_gain,0.10401026159524918
+W8,XGBoost,return_26w,native_gain,0.11300063878297806
+W8,XGBoost,volatility_60d,native_gain,0.2473028004169464
+W8,XGBoost,log_volume_30d,native_gain,0.1049390584230423
+W8,XGBoost,log_weekly_market_cap,native_gain,0.14776407182216644
+W8,XGBoost,market_cap_change_4w,native_gain,0.11288005858659744
+W8,Ridge,return_1w,standardized_coefficient,0.00016361345953198848
+W8,Ridge,return_3w,standardized_coefficient,-0.008103047796496494
+W8,Ridge,return_12w,standardized_coefficient,0.004268252114952443
+W8,Ridge,return_26w,standardized_coefficient,-0.0065090872678601796
+W8,Ridge,volatility_60d,standardized_coefficient,-0.008398122648667227
+W8,Ridge,log_volume_30d,standardized_coefficient,-0.009782189587148113
+W8,Ridge,log_weekly_market_cap,standardized_coefficient,0.033062290519378805
+W8,Ridge,market_cap_change_4w,standardized_coefficient,-0.012635646155240947
+W8,Linear Regression,return_1w,standardized_coefficient,0.00016365857425698057
+W8,Linear Regression,return_3w,standardized_coefficient,-0.00810309413044671
+W8,Linear Regression,return_12w,standardized_coefficient,0.0042682761469604626
+W8,Linear Regression,return_26w,standardized_coefficient,-0.00650911763757307
+W8,Linear Regression,volatility_60d,standardized_coefficient,-0.008398161659370573
+W8,Linear Regression,log_volume_30d,standardized_coefficient,-0.009782766802076593
+W8,Linear Regression,log_weekly_market_cap,standardized_coefficient,0.033062935891888134
+W8,Linear Regression,market_cap_change_4w,standardized_coefficient,-0.012635704165970622
+W8,LASSO,return_1w,standardized_coefficient,-0.0
+W8,LASSO,return_3w,standardized_coefficient,-0.007302104615914182
+W8,LASSO,return_12w,standardized_coefficient,0.0030989081603835325
+W8,LASSO,return_26w,standardized_coefficient,-0.005482665795519057
+W8,LASSO,volatility_60d,standardized_coefficient,-0.007423592552637998
+W8,LASSO,log_volume_30d,standardized_coefficient,-0.004005339082225541
+W8,LASSO,log_weekly_market_cap,standardized_coefficient,0.02718586984807514
+W8,LASSO,market_cap_change_4w,standardized_coefficient,-0.011884431381062826
+W8,Decision Tree,return_1w,native_impurity,0.0
+W8,Decision Tree,return_3w,native_impurity,0.015372666633107058
+W8,Decision Tree,return_12w,native_impurity,0.03674297249740473
+W8,Decision Tree,return_26w,native_impurity,0.10187456834886716
+W8,Decision Tree,volatility_60d,native_impurity,0.4395946240707999
+W8,Decision Tree,log_volume_30d,native_impurity,0.05871211533831738
+W8,Decision Tree,log_weekly_market_cap,native_impurity,0.28868532373780703
+W8,Decision Tree,market_cap_change_4w,native_impurity,0.05901772937369676
+W12,Random Forest,return_1w,native_impurity,0.008068862381749555
+W12,Random Forest,return_3w,native_impurity,0.015971021495630143
+W12,Random Forest,return_12w,native_impurity,0.08026681602611317
+W12,Random Forest,return_26w,native_impurity,0.09642119310589799
+W12,Random Forest,volatility_60d,native_impurity,0.3941070793596667
+W12,Random Forest,log_volume_30d,native_impurity,0.12275461838339032
+W12,Random Forest,log_weekly_market_cap,native_impurity,0.2530237910073207
+W12,Random Forest,market_cap_change_4w,native_impurity,0.029386618240231536
+W12,LightGBM,return_1w,native_gain,26.25808095932007
+W12,LightGBM,return_3w,native_gain,19.03892982006073
+W12,LightGBM,return_12w,native_gain,107.13905251026154
+W12,LightGBM,return_26w,native_gain,188.76463103294373
+W12,LightGBM,volatility_60d,native_gain,494.409260392189
+W12,LightGBM,log_volume_30d,native_gain,182.93209040164948
+W12,LightGBM,log_weekly_market_cap,native_gain,376.8751098513603
+W12,LightGBM,market_cap_change_4w,native_gain,68.32220220565796
+W12,XGBoost,return_1w,native_gain,0.06539211422204971
+W12,XGBoost,return_3w,native_gain,0.06983905285596848
+W12,XGBoost,return_12w,native_gain,0.09987230598926544
+W12,XGBoost,return_26w,native_gain,0.11718936264514923
+W12,XGBoost,volatility_60d,native_gain,0.2426447719335556
+W12,XGBoost,log_volume_30d,native_gain,0.12149923294782639
+W12,XGBoost,log_weekly_market_cap,native_gain,0.1808837205171585
+W12,XGBoost,market_cap_change_4w,native_gain,0.10267943888902664
+W12,Linear Regression,return_1w,standardized_coefficient,-0.0014297822566476553
+W12,Linear Regression,return_3w,standardized_coefficient,-0.006035309443924289
+W12,Linear Regression,return_12w,standardized_coefficient,0.00386981112406675
+W12,Linear Regression,return_26w,standardized_coefficient,-0.004263690137513393
+W12,Linear Regression,volatility_60d,standardized_coefficient,-0.008716549807206526
+W12,Linear Regression,log_volume_30d,standardized_coefficient,-0.011873295772045014
+W12,Linear Regression,log_weekly_market_cap,standardized_coefficient,0.039530616369517345
+W12,Linear Regression,market_cap_change_4w,standardized_coefficient,-0.01332110719064799
+W12,Ridge,return_1w,standardized_coefficient,-0.0014298081890526653
+W12,Ridge,return_3w,standardized_coefficient,-0.0060352919726084225
+W12,Ridge,return_12w,standardized_coefficient,0.0038697904498877006
+W12,Ridge,return_26w,standardized_coefficient,-0.004263671307808587
+W12,Ridge,volatility_60d,standardized_coefficient,-0.008716507049775772
+W12,Ridge,log_volume_30d,standardized_coefficient,-0.011872592438226097
+W12,Ridge,log_weekly_market_cap,standardized_coefficient,0.03952983219591372
+W12,Ridge,market_cap_change_4w,standardized_coefficient,-0.013321027990503848
+W12,LASSO,return_1w,standardized_coefficient,-0.0007556023761914943
+W12,LASSO,return_3w,standardized_coefficient,-0.005822713913315716
+W12,LASSO,return_12w,standardized_coefficient,0.002686409179500904
+W12,LASSO,return_26w,standardized_coefficient,-0.003238061362447452
+W12,LASSO,volatility_60d,standardized_coefficient,-0.007738569315712062
+W12,LASSO,log_volume_30d,standardized_coefficient,-0.006146931086312965
+W12,LASSO,log_weekly_market_cap,standardized_coefficient,0.03371116867039459
+W12,LASSO,market_cap_change_4w,standardized_coefficient,-0.012342741786580631
+W12,Decision Tree,return_1w,native_impurity,0.0
+W12,Decision Tree,return_3w,native_impurity,0.0
+W12,Decision Tree,return_12w,native_impurity,0.13062831157875815
+W12,Decision Tree,return_26w,native_impurity,0.0
+W12,Decision Tree,volatility_60d,native_impurity,0.47518554122441564
+W12,Decision Tree,log_volume_30d,native_impurity,0.0
+W12,Decision Tree,log_weekly_market_cap,native_impurity,0.3941861471968263
+W12,Decision Tree,market_cap_change_4w,native_impurity,0.0
+M1,Random Forest,return_1w,native_impurity,0.17489222529162207
+M1,Random Forest,return_3w,native_impurity,0.028632061420750945
+M1,Random Forest,return_12w,native_impurity,0.11687038442468604
+M1,Random Forest,return_26w,native_impurity,0.05988573800133276
+M1,Random Forest,volatility_60d,native_impurity,0.4411479456409263
+M1,Random Forest,log_volume_30d,native_impurity,0.04266506612768861
+M1,Random Forest,log_weekly_market_cap,native_impurity,0.11727588101413239
+M1,Random Forest,market_cap_change_4w,native_impurity,0.01863069807886089
+M1,XGBoost,return_1w,native_gain,0.13889573514461517
+M1,XGBoost,return_3w,native_gain,0.06688525527715683
+M1,XGBoost,return_12w,native_gain,0.13905072212219238
+M1,XGBoost,return_26w,native_gain,0.13303051888942719
+M1,XGBoost,volatility_60d,native_gain,0.20578114688396454
+M1,XGBoost,log_volume_30d,native_gain,0.08882129192352295
+M1,XGBoost,log_weekly_market_cap,native_gain,0.1238512396812439
+M1,XGBoost,market_cap_change_4w,native_gain,0.10368406772613525
+M1,LightGBM,return_1w,native_gain,75.04605761915445
+M1,LightGBM,return_3w,native_gain,20.246756955981255
+M1,LightGBM,return_12w,native_gain,61.16116079688072
+M1,LightGBM,return_26w,native_gain,37.809015065431595
+M1,LightGBM,volatility_60d,native_gain,112.65360203385353
+M1,LightGBM,log_volume_30d,native_gain,27.38359895348549
+M1,LightGBM,log_weekly_market_cap,native_gain,58.13861946761608
+M1,LightGBM,market_cap_change_4w,native_gain,38.6214689835906
+M1,Ridge,return_1w,standardized_coefficient,-0.014906663014253406
+M1,Ridge,return_3w,standardized_coefficient,0.0007507474518132321
+M1,Ridge,return_12w,standardized_coefficient,0.004550441423162882
+M1,Ridge,return_26w,standardized_coefficient,-0.0032178218590243877
+M1,Ridge,volatility_60d,standardized_coefficient,-0.017082899422432275
+M1,Ridge,log_volume_30d,standardized_coefficient,-0.009067084079870395
+M1,Ridge,log_weekly_market_cap,standardized_coefficient,0.030930843063840946
+M1,Ridge,market_cap_change_4w,standardized_coefficient,-0.01493152245636591
+M1,Linear Regression,return_1w,standardized_coefficient,-0.014911667709882809
+M1,Linear Regression,return_3w,standardized_coefficient,0.0007580939326338378
+M1,Linear Regression,return_12w,standardized_coefficient,0.004552360801612125
+M1,Linear Regression,return_26w,standardized_coefficient,-0.0032185967800026677
+M1,Linear Regression,volatility_60d,standardized_coefficient,-0.01708622921412263
+M1,Linear Regression,log_volume_30d,standardized_coefficient,-0.009088965779105241
+M1,Linear Regression,log_weekly_market_cap,standardized_coefficient,0.0309557091911623
+M1,Linear Regression,market_cap_change_4w,standardized_coefficient,-0.014939737728707306
+M1,Decision Tree,return_1w,native_impurity,0.0
+M1,Decision Tree,return_3w,native_impurity,0.0
+M1,Decision Tree,return_12w,native_impurity,0.0
+M1,Decision Tree,return_26w,native_impurity,0.0
+M1,Decision Tree,volatility_60d,native_impurity,0.8448357739905694
+M1,Decision Tree,log_volume_30d,native_impurity,0.0
+M1,Decision Tree,log_weekly_market_cap,native_impurity,0.15516422600943053
+M1,Decision Tree,market_cap_change_4w,native_impurity,0.0
+M1,LASSO,return_1w,standardized_coefficient,-0.013859851377555289
+M1,LASSO,return_3w,standardized_coefficient,-0.0
+M1,LASSO,return_12w,standardized_coefficient,0.002756572967798354
+M1,LASSO,return_26w,standardized_coefficient,-0.001722535593809263
+M1,LASSO,volatility_60d,standardized_coefficient,-0.01607885024523115
+M1,LASSO,log_volume_30d,standardized_coefficient,-0.0035856448379917526
+M1,LASSO,log_weekly_market_cap,standardized_coefficient,0.02530953139413414
+M1,LASSO,market_cap_change_4w,standardized_coefficient,-0.013358803469562664
+M3,Ridge,return_1w,standardized_coefficient,-0.009727271281054611
+M3,Ridge,return_3w,standardized_coefficient,-0.0019091753974250587
+M3,Ridge,return_12w,standardized_coefficient,3.886957246353725e-05
+M3,Ridge,return_26w,standardized_coefficient,-0.003997920103557761
+M3,Ridge,volatility_60d,standardized_coefficient,-0.01736530284979118
+M3,Ridge,log_volume_30d,standardized_coefficient,-0.013977363482075447
+M3,Ridge,log_weekly_market_cap,standardized_coefficient,0.04478305596573819
+M3,Ridge,market_cap_change_4w,standardized_coefficient,-0.016702695994403178
+M3,Linear Regression,return_1w,standardized_coefficient,-0.009730095149569075
+M3,Linear Regression,return_3w,standardized_coefficient,-0.0019044920357797427
+M3,Linear Regression,return_12w,standardized_coefficient,3.957274905672509e-05
+M3,Linear Regression,return_26w,standardized_coefficient,-0.003998394337142364
+M3,Linear Regression,volatility_60d,standardized_coefficient,-0.01736877153172175
+M3,Linear Regression,log_volume_30d,standardized_coefficient,-0.014011739091100105
+M3,Linear Regression,log_weekly_market_cap,standardized_coefficient,0.0448215165953001
+M3,Linear Regression,market_cap_change_4w,standardized_coefficient,-0.01670992931374363
+M3,LASSO,return_1w,standardized_coefficient,-0.009134833550872823
+M3,LASSO,return_3w,standardized_coefficient,-0.0014487454211676116
+M3,LASSO,return_12w,standardized_coefficient,-0.0
+M3,LASSO,return_26w,standardized_coefficient,-0.0031256048563049347
+M3,LASSO,volatility_60d,standardized_coefficient,-0.016575579782348825
+M3,LASSO,log_volume_30d,standardized_coefficient,-0.008286403338834424
+M3,LASSO,log_weekly_market_cap,standardized_coefficient,0.03899113748553872
+M3,LASSO,market_cap_change_4w,standardized_coefficient,-0.016072151134225127
+M3,XGBoost,return_1w,native_gain,0.09377843141555786
+M3,XGBoost,return_3w,native_gain,0.0375729538500309
+M3,XGBoost,return_12w,native_gain,0.13575121760368347
+M3,XGBoost,return_26w,native_gain,0.12723250687122345
+M3,XGBoost,volatility_60d,native_gain,0.22217002511024475
+M3,XGBoost,log_volume_30d,native_gain,0.1022188737988472
+M3,XGBoost,log_weekly_market_cap,native_gain,0.17355147004127502
+M3,XGBoost,market_cap_change_4w,native_gain,0.10772453993558884
+M3,Decision Tree,return_1w,native_impurity,0.0
+M3,Decision Tree,return_3w,native_impurity,0.0
+M3,Decision Tree,return_12w,native_impurity,0.04334385529231697
+M3,Decision Tree,return_26w,native_impurity,0.06933158161525994
+M3,Decision Tree,volatility_60d,native_impurity,0.5399166916902203
+M3,Decision Tree,log_volume_30d,native_impurity,0.0
+M3,Decision Tree,log_weekly_market_cap,native_impurity,0.34740787140220286
+M3,Decision Tree,market_cap_change_4w,native_impurity,0.0
+M3,LightGBM,return_1w,native_gain,37.48797193169594
+M3,LightGBM,return_3w,native_gain,17.1511170566082
+M3,LightGBM,return_12w,native_gain,38.282997101545334
+M3,LightGBM,return_26w,native_gain,61.76762010157108
+M3,LightGBM,volatility_60d,native_gain,143.79803286120296
+M3,LightGBM,log_volume_30d,native_gain,44.60083989799023
+M3,LightGBM,log_weekly_market_cap,native_gain,111.89160743355751
+M3,LightGBM,market_cap_change_4w,native_gain,44.44957187771797
+M3,Random Forest,return_1w,native_impurity,0.05435257594543143
+M3,Random Forest,return_3w,native_impurity,0.03746210750767535
+M3,Random Forest,return_12w,native_impurity,0.08784380187040505
+M3,Random Forest,return_26w,native_impurity,0.10079800726981829
+M3,Random Forest,volatility_60d,native_impurity,0.35057084934899174
+M3,Random Forest,log_volume_30d,native_impurity,0.0768426504595964
+M3,Random Forest,log_weekly_market_cap,native_impurity,0.2413161703643234
+M3,Random Forest,market_cap_change_4w,native_impurity,0.050813837233758284
+M6,LASSO,return_1w,standardized_coefficient,-0.0031489328512987946
+M6,LASSO,return_3w,standardized_coefficient,-0.0028633276021567495
+M6,LASSO,return_12w,standardized_coefficient,0.0031190542685810762
+M6,LASSO,return_26w,standardized_coefficient,0.010023899027290704
+M6,LASSO,volatility_60d,standardized_coefficient,-0.019015825329343625
+M6,LASSO,log_volume_30d,standardized_coefficient,0.001825724248525845
+M6,LASSO,log_weekly_market_cap,standardized_coefficient,0.03371758257789599
+M6,LASSO,market_cap_change_4w,standardized_coefficient,-0.015634963760871548
+M6,Ridge,return_1w,standardized_coefficient,-0.004130426865377094
+M6,Ridge,return_3w,standardized_coefficient,-0.0027167445371877844
+M6,Ridge,return_12w,standardized_coefficient,0.004162782893368551
+M6,Ridge,return_26w,standardized_coefficient,0.010739937768680864
+M6,Ridge,volatility_60d,standardized_coefficient,-0.020111514819428408
+M6,Ridge,log_volume_30d,standardized_coefficient,0.00243749212824099
+M6,Ridge,log_weekly_market_cap,standardized_coefficient,0.034280432530485384
+M6,Ridge,market_cap_change_4w,standardized_coefficient,-0.016696815712664397
+M6,Linear Regression,return_1w,standardized_coefficient,-0.004132331153205697
+M6,Linear Regression,return_3w,standardized_coefficient,-0.00271189411807601
+M6,Linear Regression,return_12w,standardized_coefficient,0.004163599188275797
+M6,Linear Regression,return_26w,standardized_coefficient,0.010742759899665298
+M6,Linear Regression,volatility_60d,standardized_coefficient,-0.020116302703717167
+M6,Linear Regression,log_volume_30d,standardized_coefficient,0.0024189849996303133
+M6,Linear Regression,log_weekly_market_cap,standardized_coefficient,0.034303862451915954
+M6,Linear Regression,market_cap_change_4w,standardized_coefficient,-0.01670423452965238
+M6,LightGBM,return_1w,native_gain,36.671422213315964
+M6,LightGBM,return_3w,native_gain,17.34329918026924
+M6,LightGBM,return_12w,native_gain,44.20100000500679
+M6,LightGBM,return_26w,native_gain,69.9171720892191
+M6,LightGBM,volatility_60d,native_gain,156.57866720855236
+M6,LightGBM,log_volume_30d,native_gain,68.26362589001656
+M6,LightGBM,log_weekly_market_cap,native_gain,127.04812687635422
+M6,LightGBM,market_cap_change_4w,native_gain,38.33834242075682
+M6,Random Forest,return_1w,native_impurity,0.048180695992728756
+M6,Random Forest,return_3w,native_impurity,0.04842178207076283
+M6,Random Forest,return_12w,native_impurity,0.06901125748063269
+M6,Random Forest,return_26w,native_impurity,0.08863340807681347
+M6,Random Forest,volatility_60d,native_impurity,0.34689159816780196
+M6,Random Forest,log_volume_30d,native_impurity,0.11231937852454195
+M6,Random Forest,log_weekly_market_cap,native_impurity,0.23984866446259054
+M6,Random Forest,market_cap_change_4w,native_impurity,0.046693215224127935
+M6,XGBoost,return_1w,native_gain,0.09760481864213943
+M6,XGBoost,return_3w,native_gain,0.08398940414190292
+M6,XGBoost,return_12w,native_gain,0.10571232438087463
+M6,XGBoost,return_26w,native_gain,0.12493692338466644
+M6,XGBoost,volatility_60d,native_gain,0.22334299981594086
+M6,XGBoost,log_volume_30d,native_gain,0.13105881214141846
+M6,XGBoost,log_weekly_market_cap,native_gain,0.1449711173772812
+M6,XGBoost,market_cap_change_4w,native_gain,0.08838355541229248
+M6,Decision Tree,return_1w,native_impurity,0.0
+M6,Decision Tree,return_3w,native_impurity,0.0
+M6,Decision Tree,return_12w,native_impurity,0.0
+M6,Decision Tree,return_26w,native_impurity,0.0
+M6,Decision Tree,volatility_60d,native_impurity,0.5344415800530818
+M6,Decision Tree,log_volume_30d,native_impurity,0.319189791525005
+M6,Decision Tree,log_weekly_market_cap,native_impurity,0.14636862842191314
+M6,Decision Tree,market_cap_change_4w,native_impurity,0.0

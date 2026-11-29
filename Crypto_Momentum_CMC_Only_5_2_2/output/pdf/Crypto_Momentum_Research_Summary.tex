@@ -1,0 +1,351 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.65in]{geometry}\usepackage[T1]{fontenc}\usepackage{needspace,lmodern,microtype,graphicx,booktabs,array,tabularx,longtable,colortbl,xcolor,enumitem,fancyhdr,lastpage,amsmath}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Crypto momentum: monthly universe refresh}\fancyhead[R]{\small BTC buy-and-hold = benchmark}\fancyfoot[C]{\small\thepage/\pageref{LastPage}}\setlength{\headheight}{14pt}\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=3pt}\setlength{\parindent}{0pt}
+\newcommand{\pageheading}[2]{\par\addvspace{12pt}\Needspace{6\baselineskip}{\large\bfseries #1}\par\smallskip{\small #2}\par\medskip}
+\begin{document}
+\raggedbottom
+\sloppy
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{3pt}
+\pageheading{Crypto Momentum: Monthly-Only Results}{Monthly candidate refresh throughout; daily/weekly/calendar-month holdings retained}
+\begin{itemize}
+\item \textbf{BTC buy-and-hold is the benchmark.} Same 730-day test; cumulative -18.89\%, CAGR -9.94\%, maximum drawdown -53.06\%.
+\item \textbf{Universe refresh is monthly only.} Historical monthly top-100 ranks determine candidates; documented stablecoins and wrapped duplicates are excluded. Weekly market caps remain the weighting inputs.
+\item \textbf{Scope:} 124 J/S/K timings; 2,976 rule test paths, 336 predictive-model constructions, 64 overlapping cohorts and 32 static controls. Total 3,408 test constructions and 9,360 stage/result rows.
+\item \textbf{Seven model families:} Linear Regression, Ridge, LASSO, Decision Tree, Random Forest, XGBoost and LightGBM. Each fits 12 forward targets using eight lagged features.
+\item \textbf{All returns are gross.} No exchange fills, fees, borrow or calibrated volatility target are assumed. Historical universe coverage remains partial; observed prices do not prove executable returns.
+\item \textbf{Read this overview first.} The appendix includes every retained monthly J/S/K row, each model/holding/weight combination, feature importance, fitted settings and full weekly BTC regression summaries.
+\end{itemize}
+\par\bigskip
+\pageheading{Data, Split and Audit}{Monthly candidate refresh throughout; daily/weekly/calendar-month holdings retained}
+\begin{itemize}
+\item CMC daily USD reference Close and aggregate 24-hour volume: 1,112,818 rows; 477 observed IDs / 527 requested. Cached source observations are retained for provenance.
+\item \textbf{Train:} 2017-11-13--2022-11-13. \textbf{Validation:} 2022-11-13--2024-11-13. \textbf{Test:} 2024-11-13--2026-11-13. UTC; right boundary excluded. Warmup prices start in October 2016.
+\item Each month uses the last historical weekly snapshot, effective no earlier than the following month and the assumed snapshot availability time. CMC native ID joins prevent ticker-only splicing.
+\item Weekly cap availability assumes a two-day lag and eight-day expiry; no daily or current-cap fallback. This is an assumed availability policy, not verified as-reported numeric vintage.
+\item Eligibility: 182 positive-volume observations, 30 consecutive valid volume days, positive 60-day volatility, trailing 30-day median aggregate USD volume at least 100,000, minimum 20 coins.
+\item Missing and extreme prices remain audited. Missing historical constituents, delisting/migration continuity, borrow and executable pricing are unresolved. Calendar splitting does not cure these gaps.
+\item This test history has been inspected: all findings are retrospective. A genuinely later untouched evaluation is still needed.
+\end{itemize}
+\par\bigskip
+\pageheading{Strategy Definitions: Three Different Clocks}{Monthly candidate refresh throughout; daily/weekly/calendar-month holdings retained}
+\begin{itemize}
+\item \textbf{J = formation/lookback; S = extra skip; K = holding.} Signals and eligibility have a separate full one-day execution lag.
+\item \textbf{R = portfolio rebalancing.} Main non-overlapping strategies use R=K. Cohort controls fix K=4W and launch sleeves every R=1W or 2W.
+\item \textbf{Monthly universe refresh} updates the historical candidate list, not every portfolio holding interval. Daily, weekly and calendar-month J/S/K tests all remain.
+\item \textbf{CSM:} rank coins against each other; top/bottom 10\% or 20\% tails. Momentum buys winners/sells losers; reversal simulates the opposite direction. Each leg has 50\% initial NAV.
+\item \textbf{TSM:} own return sign; momentum follows it, reversal opposes it. No quantile sorting. Gross exposure starts at one; directional net exposure can remain.
+\end{itemize}
+\begin{tabular}{@{}llll@{}}\toprule
+Grid & J & S & K=R\\\midrule
+Daily & 1,3,5D & 0,1D & 1,3,5,10D\\
+Weekly & 1,2,3,4,8,12,26W & 0,1W & 1,2,4,8,12W\\
+Calendar month & 1,3,6,9,12M & 0,1M & 1,3,6M\\
+\bottomrule\end{tabular}\par\medskip
+\begin{tabular}{@{}lp{410pt}@{}}\toprule
+Weight & Definition\\\midrule
+EW & Equal weight within each leg.\\
+MOM & Positive relative signal strength; own-signal TSM uses absolute strength.\\
+IVOL & Inverse trailing 60-day volatility; a coin weight, not portfolio scaling.\\
+VW & Latest available weekly cap, matched eligible cross-section.\\
+\bottomrule\end{tabular}\par\medskip
+\par\bigskip
+\pageheading{Monthly Locked Strategy and Full Rule Grid}{Monthly candidate refresh throughout; daily/weekly/calendar-month holdings retained}
+\begin{itemize}
+\item \textbf{Validation-selected monthly strategy:} ('W', 8, 1, 2, 'CSM', 0.1, 'VW\_WEEKLY'); direction -1. Cumulative gross +26.72\%, CAGR +12.57\%, MDD -32.43\%.
+\item Select train top five by mean/std among complete paths with at least 80\% investment, then select once on validation using the same score. Full-grid test leaders do not replace this lock.
+\end{itemize}
+\begin{itemize}
+\item Test grid: 2,976 paths; 1,368 complete; 1,600 missing-held-quote (Q); 8 exhausted (X).
+\item Grid inference applies the 2,976-path mean/alpha correction separately within each stage. Top gross return is descriptive; distribution, turnover and missing paths matter.
+\item The full appendix retains every scalar J/S/K combination. Gray Q/X/C are explicit ledger statuses, never fabricated zero full-period returns.
+\end{itemize}
+\par\bigskip
+\pageheading{Seven Weekly Models Compared with BTC}{Monthly candidate refresh throughout; daily/weekly/calendar-month holdings retained}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Model & Cum. gross & CAGR & MDD\\\midrule
+BTC benchmark & -18.89\% & -9.94\% & -53.06\%\\
+Linear Regression & \cellcolor[HTML]{BAE1AF}+76.3 & \cellcolor[HTML]{A6D8AC}+32.8 & \cellcolor[HTML]{AFDDAE}-30.9\\
+Ridge & \cellcolor[HTML]{BAE1AF}+76.6 & \cellcolor[HTML]{A6D8AC}+32.9 & \cellcolor[HTML]{B6E0AF}-32.0\\
+LASSO & \cellcolor[HTML]{E7F5C0}+50.0 & \cellcolor[HTML]{D0EBB1}+22.5 & \cellcolor[HTML]{94CFA7}-27.2\\
+Decision Tree & \cellcolor[HTML]{D1EBB2}+64.0 & \cellcolor[HTML]{BAE1AF}+28.1 & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{-19.7}}}\\
+Random Forest & \cellcolor[HTML]{9BD3A9}+91.0 & \cellcolor[HTML]{8CCBA5}+38.2 & \cellcolor[HTML]{CAE8B1}-35.2\\
+XGBoost & \cellcolor[HTML]{7AB097}+137.9 & \cellcolor[HTML]{7AB097}+54.2 & \cellcolor[HTML]{8ACBA5}-26.0\\
+LightGBM & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+138.1}}} & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+54.3}}} & \cellcolor[HTML]{7EB69A}-21.6\\
+\bottomrule\end{tabular}\par\medskip
+\includegraphics[width=\linewidth]{assets/Seven_Model_BTC_Comparison.pdf}\par
+\begin{itemize}
+\item Every model here predicts W1 rank, rebalances weekly, uses 10\% tails and EW, with monthly historical candidate refresh. BTC is a directional benchmark; compare risk as well as return.
+\item Hyperparameters are chosen on validation rank IC, with rank-MSE/name tie breaks. The weekly family choice remains validation based; higher inspected test returns do not authorize replacement.
+\item Within-family BTC alpha correction uses seven weekly families. The construction correction now covers 336 monthly-only model paths; this smaller, retrospectively narrowed scope is not a clean new test.
+\end{itemize}
+\par\bigskip
+\pageheading{Static and Overlapping Rebalancing Controls}{Monthly candidate refresh throughout; daily/weekly/calendar-month holdings retained}
+\begin{itemize}
+\item \textbf{Static:} freeze the first eligible Monday basket and quantities (W1 model). No subsequent rescreening, rescaling or membership refresh; exposure drifts. Missing held quotes stop the path.
+\item \textbf{K4W/R4W:} one non-overlapping sleeve, based on a W4-trained model. \textbf{K4W/R2W:} two equal-initial-capital offset sleeves. \textbf{K4W/R1W:} four sleeves.
+\item Aggregate sleeve dollar NAV, not equal daily-return averages. Sleeves wait for their first scheduled launch; first/last intervals may be partial. Sleeve turnover precedes netting.
+\end{itemize}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Model & Static CAGR & K4W/R4W & K4W/R2W & K4W/R1W\\\midrule
+Linear Regression & +19.20\% & +44.28\% & +29.82\% & +25.57\%\\
+Ridge & +19.20\% & +44.45\% & +28.60\% & +24.65\%\\
+LASSO & +13.34\% & +42.35\% & +23.59\% & +23.83\%\\
+Decision Tree & +9.28\% & +29.42\% & +24.26\% & +33.60\%\\
+Random Forest & +19.01\% & +50.31\% & +38.14\% & +34.44\%\\
+XGBoost & +17.38\% & +64.54\% & Q & Q\\
+LightGBM & +16.75\% & +83.40\% & Q & Q\\
+\bottomrule\end{tabular}\par\medskip
+\par\bigskip
+\pageheading{Linear Regression: All Retained Constructions}{Monthly candidate refresh; CAGR values in percent; best value marked down each weight column}
+\begin{itemize}
+\item Weighted linear combination fitted by ordinary least squares. Inputs are lagged 1/3/12/26W returns, 60D volatility, log30D volume, logweekly cap and 4W cap change.
+\item Each K row is separately trained to that target. ML has simultaneous multihorizon features, not one scalar J; extra S=0 plus the one-day information lag. Static uses W1; cohorts use W4.
+\end{itemize}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+K / method & EW & MOM & IVOL & VW\\\midrule
+K=R D1 & \cellcolor[HTML]{CFEAB1}+23.1 & \cellcolor[HTML]{DFF1BB}+18.0 & \cellcolor[HTML]{D3ECB3}+21.8 & \cellcolor[HTML]{FAFDD7}+7.9\\
+K=R D3 & \cellcolor[HTML]{A9DAAC}+32.1 & \cellcolor[HTML]{97D1A8}+36.1 & \cellcolor[HTML]{D4EDB4}+21.4 & \cellcolor[HTML]{FCFEDA}+6.9\\
+K=R D5 & \cellcolor[HTML]{D6EEB5}+20.8 & \cellcolor[HTML]{BEE3AF}+27.3 & \cellcolor[HTML]{FFF5CC}+0.5 & \cellcolor[HTML]{FDFEDB}+6.6\\
+K=R D10 & \cellcolor[HTML]{F6FBD2}+9.7 & \cellcolor[HTML]{EFF8C8}+12.5 & \cellcolor[HTML]{FFF5CD}+0.9 & \cellcolor[HTML]{F7AE9B}-20.3\\
+K=R W1 & \cellcolor[HTML]{A6D8AC}+32.8 & \cellcolor[HTML]{AEDCAD}+31.1 & \cellcolor[HTML]{DBF0B8}+19.6 & \cellcolor[HTML]{EDF7C5}+13.6\\
+K=R W2 & \cellcolor[HTML]{D1EBB2}+22.3 & \cellcolor[HTML]{D4EDB4}+21.4 & \cellcolor[HTML]{F2FACC}+11.3 & \cellcolor[HTML]{E9F6C1}+15.0\\
+K=R W4 & \cellcolor[HTML]{7FB99C}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+44.3}}} & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+50.8}}} & \cellcolor[HTML]{BFE4B0}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+26.8}}} & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+57.2}}}\\
+K=R W8 & \cellcolor[HTML]{D9EFB7}+20.2 & \cellcolor[HTML]{E4F4BE}+16.3 & \cellcolor[HTML]{F2FACC}+11.1 & \cellcolor[HTML]{CDEAB1}+23.2\\
+K=R W12 & \cellcolor[HTML]{E1F2BC}+17.3 & \cellcolor[HTML]{F9FDD6}+8.2 & \cellcolor[HTML]{E1F2BC}+17.4 & \cellcolor[HTML]{CDEAB1}+23.2\\
+K=R M1 & \cellcolor[HTML]{E5F4BF}+16.0 & \cellcolor[HTML]{F8FCD4}+9.0 & \cellcolor[HTML]{FEE6BB}-5.3 & \cellcolor[HTML]{C7E7B0}+25.0\\
+K=R M3 & \cellcolor[HTML]{FFF0C4}-2.0 & \cellcolor[HTML]{FDCCA9}-12.7 & \cellcolor[HTML]{FDCFAA}-12.2 & \cellcolor[HTML]{F9FDD6}+8.4\\
+K=R M6 & \cellcolor[HTML]{E4F4BE}+16.4 & \cellcolor[HTML]{C2E5B0}+26.1 & \cellcolor[HTML]{EEF8C6}+13.2 & \cellcolor[HTML]{A8D9AC}+32.3\\
+Static & \cellcolor[HTML]{DCF0B9}+19.2 & \cellcolor[HTML]{E1F2BC}+17.3 & \cellcolor[HTML]{D9EFB7}+20.0 & \cellcolor[HTML]{E6F4BF}+15.7\\
+K4W/R1W & \cellcolor[HTML]{C4E6B0}+25.6 & \cellcolor[HTML]{D2ECB3}+22.0 & \cellcolor[HTML]{CFEAB1}+23.1 & \cellcolor[HTML]{D4EDB4}+21.4\\
+K4W/R2W & \cellcolor[HTML]{B3DEAE}+29.8 & \cellcolor[HTML]{BFE4B0}+26.8 & \cellcolor[HTML]{CCE9B1}+23.5 & \cellcolor[HTML]{BEE3AF}+27.3\\
+BTC benchmark & -9.94\% & -9.94\% & -9.94\% & -9.94\%\\
+\bottomrule\end{tabular}\par\medskip
+\includegraphics[width=.95\linewidth]{assets/Importance_Linear_Regression.pdf}\par
+\begin{itemize}
+\item W1 validation-only within-date permutation; three repeats on up to 16 dates. Error bars show repeat SD, not confidence intervals. Largest reliance is outlined; it is not the most profitable feature.
+\item All-target PI, native coefficients/MDI/gain and fitted settings are retained in the appendix. Importance is shared across portfolio weights because the predictor is unchanged.
+\end{itemize}
+\par\bigskip
+\pageheading{Ridge: All Retained Constructions}{Monthly candidate refresh; CAGR values in percent; best value marked down each weight column}
+\begin{itemize}
+\item Linear rank prediction with L2 coefficient shrinkage. Inputs are lagged 1/3/12/26W returns, 60D volatility, log30D volume, logweekly cap and 4W cap change.
+\item Each K row is separately trained to that target. ML has simultaneous multihorizon features, not one scalar J; extra S=0 plus the one-day information lag. Static uses W1; cohorts use W4.
+\end{itemize}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+K / method & EW & MOM & IVOL & VW\\\midrule
+K=R D1 & \cellcolor[HTML]{CFEAB1}+23.1 & \cellcolor[HTML]{DFF1BB}+18.0 & \cellcolor[HTML]{D3ECB3}+21.8 & \cellcolor[HTML]{FAFDD7}+7.9\\
+K=R D3 & \cellcolor[HTML]{A9DAAC}+32.1 & \cellcolor[HTML]{97D1A8}+36.1 & \cellcolor[HTML]{D4EDB4}+21.4 & \cellcolor[HTML]{FCFEDA}+6.9\\
+K=R D5 & \cellcolor[HTML]{D6EEB5}+20.8 & \cellcolor[HTML]{BEE3AF}+27.3 & \cellcolor[HTML]{FFF5CC}+0.5 & \cellcolor[HTML]{FDFEDB}+6.6\\
+K=R D10 & \cellcolor[HTML]{F6FBD2}+9.7 & \cellcolor[HTML]{EFF8C8}+12.5 & \cellcolor[HTML]{FFF5CD}+0.9 & \cellcolor[HTML]{F7AE9B}-20.3\\
+K=R W1 & \cellcolor[HTML]{A6D8AC}+32.9 & \cellcolor[HTML]{AEDCAD}+31.2 & \cellcolor[HTML]{D9EFB7}+19.9 & \cellcolor[HTML]{EDF7C5}+13.7\\
+K=R W2 & \cellcolor[HTML]{D7EEB6}+20.5 & \cellcolor[HTML]{D9EFB7}+20.0 & \cellcolor[HTML]{F6FBD2}+9.6 & \cellcolor[HTML]{EEF8C6}+13.2\\
+K=R W4 & \cellcolor[HTML]{7FB99C}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+44.4}}} & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+50.9}}} & \cellcolor[HTML]{BFE4B0}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+27.0}}} & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+57.4}}}\\
+K=R W8 & \cellcolor[HTML]{D9EFB7}+20.2 & \cellcolor[HTML]{E4F4BE}+16.3 & \cellcolor[HTML]{F2FACC}+11.1 & \cellcolor[HTML]{CDEAB1}+23.2\\
+K=R W12 & \cellcolor[HTML]{E1F2BC}+17.3 & \cellcolor[HTML]{F9FDD6}+8.2 & \cellcolor[HTML]{E1F2BC}+17.4 & \cellcolor[HTML]{CDEAB1}+23.2\\
+K=R M1 & \cellcolor[HTML]{E5F4BF}+16.0 & \cellcolor[HTML]{F8FCD4}+9.0 & \cellcolor[HTML]{FEE6BB}-5.3 & \cellcolor[HTML]{C7E7B0}+25.0\\
+K=R M3 & \cellcolor[HTML]{FFF0C4}-2.0 & \cellcolor[HTML]{FDCCA9}-12.7 & \cellcolor[HTML]{FDCFAA}-12.2 & \cellcolor[HTML]{F9FDD6}+8.4\\
+K=R M6 & \cellcolor[HTML]{E4F4BE}+16.4 & \cellcolor[HTML]{C2E5B0}+26.1 & \cellcolor[HTML]{EEF8C6}+13.2 & \cellcolor[HTML]{A8D9AC}+32.3\\
+Static & \cellcolor[HTML]{DCF0B9}+19.2 & \cellcolor[HTML]{E1F2BC}+17.3 & \cellcolor[HTML]{D9EFB7}+20.0 & \cellcolor[HTML]{E6F4BF}+15.7\\
+K4W/R1W & \cellcolor[HTML]{C8E8B1}+24.6 & \cellcolor[HTML]{D4EDB4}+21.4 & \cellcolor[HTML]{D0EBB1}+22.6 & \cellcolor[HTML]{D6EEB5}+20.8\\
+K4W/R2W & \cellcolor[HTML]{B9E1AF}+28.6 & \cellcolor[HTML]{C2E5B0}+26.2 & \cellcolor[HTML]{CBE9B1}+23.9 & \cellcolor[HTML]{BEE3AF}+27.2\\
+BTC benchmark & -9.94\% & -9.94\% & -9.94\% & -9.94\%\\
+\bottomrule\end{tabular}\par\medskip
+\includegraphics[width=.95\linewidth]{assets/Importance_Ridge.pdf}\par
+\begin{itemize}
+\item W1 validation-only within-date permutation; three repeats on up to 16 dates. Error bars show repeat SD, not confidence intervals. Largest reliance is outlined; it is not the most profitable feature.
+\item All-target PI, native coefficients/MDI/gain and fitted settings are retained in the appendix. Importance is shared across portfolio weights because the predictor is unchanged.
+\end{itemize}
+\par\bigskip
+\pageheading{LASSO: All Retained Constructions}{Monthly candidate refresh; CAGR values in percent; best value marked down each weight column}
+\begin{itemize}
+\item Linear rank prediction with L1 shrinkage; coefficients can become zero. Inputs are lagged 1/3/12/26W returns, 60D volatility, log30D volume, logweekly cap and 4W cap change.
+\item Each K row is separately trained to that target. ML has simultaneous multihorizon features, not one scalar J; extra S=0 plus the one-day information lag. Static uses W1; cohorts use W4.
+\end{itemize}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+K / method & EW & MOM & IVOL & VW\\\midrule
+K=R D1 & \cellcolor[HTML]{FFF2C8}-0.8 & \cellcolor[HTML]{FEECC0}-3.3 & \cellcolor[HTML]{FFF6CE}+1.3 & \cellcolor[HTML]{FBC2A4}-15.3\\
+K=R D3 & \cellcolor[HTML]{E5F4BF}+16.2 & \cellcolor[HTML]{DCF0B9}+19.1 & \cellcolor[HTML]{F7FCD3}+9.2 & \cellcolor[HTML]{FEEDC1}-3.1\\
+K=R D5 & \cellcolor[HTML]{CDEAB1}+23.1 & \cellcolor[HTML]{BFE4B0}+26.9 & \cellcolor[HTML]{FBFDD8}+7.6 & \cellcolor[HTML]{C7E7B0}+25.0\\
+K=R D10 & \cellcolor[HTML]{FFF1C7}-1.1 & \cellcolor[HTML]{FFF3CA}-0.1 & \cellcolor[HTML]{FEDAB2}-8.9 & \cellcolor[HTML]{F9B39D}-19.0\\
+K=R W1 & \cellcolor[HTML]{D0EBB1}+22.5 & \cellcolor[HTML]{E1F2BC}+17.6 & \cellcolor[HTML]{F1F9CA}+11.8 & \cellcolor[HTML]{FFFAD5}+3.3\\
+K=R W2 & \cellcolor[HTML]{D9EFB7}+19.9 & \cellcolor[HTML]{DFF1BB}+18.0 & \cellcolor[HTML]{DDF0B9}+18.8 & \cellcolor[HTML]{FCFED9}+7.5\\
+K=R W4 & \cellcolor[HTML]{82BF9F}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+42.3}}} & \cellcolor[HTML]{80BB9D}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+43.6}}} & \cellcolor[HTML]{83C1A0}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+41.9}}} & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+48.1}}}\\
+K=R W8 & \cellcolor[HTML]{F5FBD0}+9.9 & \cellcolor[HTML]{F8FCD5}+8.6 & \cellcolor[HTML]{FFF9D4}+2.7 & \cellcolor[HTML]{DFF1BB}+18.0\\
+K=R W12 & \cellcolor[HTML]{EBF7C3}+14.2 & \cellcolor[HTML]{FDFEDB}+6.6 & \cellcolor[HTML]{DEF1BA}+18.5 & \cellcolor[HTML]{D4EDB4}+21.5\\
+K=R M1 & \cellcolor[HTML]{F5FBD0}+10.1 & \cellcolor[HTML]{FFFFDD}+5.7 & \cellcolor[HTML]{FDCCA9}-12.9 & \cellcolor[HTML]{BEE3AF}+27.1\\
+K=R M3 & \cellcolor[HTML]{FEE9BE}-4.2 & \cellcolor[HTML]{FBC3A5}-15.0 & \cellcolor[HTML]{FABAA0}-17.2 & \cellcolor[HTML]{F8FCD5}+8.5\\
+K=R M6 & \cellcolor[HTML]{E7F5C0}+15.5 & \cellcolor[HTML]{C6E6B0}+25.3 & \cellcolor[HTML]{F0F9C9}+12.4 & \cellcolor[HTML]{ACDBAD}+31.4\\
+Static & \cellcolor[HTML]{EEF8C6}+13.3 & \cellcolor[HTML]{ECF7C4}+13.8 & \cellcolor[HTML]{E9F6C1}+14.8 & \cellcolor[HTML]{E8F5C1}+15.3\\
+K4W/R1W & \cellcolor[HTML]{CBE9B1}+23.8 & \cellcolor[HTML]{DEF1BA}+18.3 & \cellcolor[HTML]{D3ECB3}+21.6 & \cellcolor[HTML]{E2F3BD}+17.0\\
+K4W/R2W & \cellcolor[HTML]{CCE9B1}+23.6 & \cellcolor[HTML]{DCF0B9}+19.0 & \cellcolor[HTML]{CBE9B1}+23.9 & \cellcolor[HTML]{DEF1BA}+18.5\\
+BTC benchmark & -9.94\% & -9.94\% & -9.94\% & -9.94\%\\
+\bottomrule\end{tabular}\par\medskip
+\includegraphics[width=.95\linewidth]{assets/Importance_LASSO.pdf}\par
+\begin{itemize}
+\item W1 validation-only within-date permutation; three repeats on up to 16 dates. Error bars show repeat SD, not confidence intervals. Largest reliance is outlined; it is not the most profitable feature.
+\item All-target PI, native coefficients/MDI/gain and fitted settings are retained in the appendix. Importance is shared across portfolio weights because the predictor is unchanged.
+\end{itemize}
+\par\bigskip
+\pageheading{Decision Tree: All Retained Constructions}{Monthly candidate refresh; CAGR values in percent; best value marked down each weight column}
+\begin{itemize}
+\item A shallow tree partitions signals into conditional ranking regions. Inputs are lagged 1/3/12/26W returns, 60D volatility, log30D volume, logweekly cap and 4W cap change.
+\item Each K row is separately trained to that target. ML has simultaneous multihorizon features, not one scalar J; extra S=0 plus the one-day information lag. Static uses W1; cohorts use W4.
+\end{itemize}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+K / method & EW & MOM & IVOL & VW\\\midrule
+K=R D1 & \cellcolor[HTML]{FFF3CA}-0.1 & \cellcolor[HTML]{FFFCD8}+4.2 & \cellcolor[HTML]{FEEABE}-3.9 & \cellcolor[HTML]{FEE5BA}-5.6\\
+K=R D3 & \cellcolor[HTML]{FFFDDB}+5.2 & \cellcolor[HTML]{F0F9C9}+12.3 & \cellcolor[HTML]{FFF8D3}+2.4 & \cellcolor[HTML]{D47E8E}-34.3\\
+K=R D5 & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q\\
+K=R D10 & \cellcolor[HTML]{7BB298}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+46.8}}} & \cellcolor[HTML]{84C3A1}+41.0 & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+51.8}}} & \cellcolor[HTML]{F5FBD0}+9.9\\
+K=R W1 & \cellcolor[HTML]{BAE1AF}+28.1 & \cellcolor[HTML]{7AB097}+55.9 & \cellcolor[HTML]{E8F5C1}+15.1 & \cellcolor[HTML]{FCCAA8}-13.4\\
+K=R W2 & \cellcolor[HTML]{94CFA7}+36.5 & \cellcolor[HTML]{81BC9D}+43.4 & \cellcolor[HTML]{AEDCAD}+31.0 & \cellcolor[HTML]{E4F4BE}+16.5\\
+K=R W4 & \cellcolor[HTML]{B5DFAE}+29.4 & \cellcolor[HTML]{98D1A8}+35.6 & \cellcolor[HTML]{C2E5B0}+26.1 & \cellcolor[HTML]{BEE3AF}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+27.3}}}\\
+K=R W8 & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q\\
+K=R W12 & \cellcolor[HTML]{FBFDD8}+7.6 & \cellcolor[HTML]{F9FDD6}+8.3 & \cellcolor[HTML]{FDFEDB}+6.8 & \cellcolor[HTML]{EAF6C2}+14.7\\
+K=R M1 & \cellcolor[HTML]{C6E6B0}+25.2 & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+91.2}}} & \cellcolor[HTML]{EDF7C5}+13.4 & \cellcolor[HTML]{DEF1BA}+18.3\\
+K=R M3 & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q\\
+K=R M6 & \cellcolor[HTML]{CCE9B1}+23.7 & \cellcolor[HTML]{95D0A7}+36.2 & \cellcolor[HTML]{E2F3BD}+17.2 & \cellcolor[HTML]{C4E6B0}+25.7\\
+Static & \cellcolor[HTML]{F7FCD3}+9.3 & \cellcolor[HTML]{F1F9CA}+11.8 & \cellcolor[HTML]{F5FBCF}+10.3 & \cellcolor[HTML]{F3FACD}+10.9\\
+K4W/R1W & \cellcolor[HTML]{A1D6AA}+33.6 & \cellcolor[HTML]{A5D7AB}+32.9 & \cellcolor[HTML]{B5DFAE}+29.6 & \cellcolor[HTML]{DAEFB7}+19.7\\
+K4W/R2W & \cellcolor[HTML]{CAE8B1}+24.3 & \cellcolor[HTML]{D3ECB3}+21.6 & \cellcolor[HTML]{DAEFB7}+19.8 & \cellcolor[HTML]{F5FBD0}+10.1\\
+BTC benchmark & -9.94\% & -9.94\% & -9.94\% & -9.94\%\\
+\bottomrule\end{tabular}\par\medskip
+\includegraphics[width=.95\linewidth]{assets/Importance_Decision_Tree.pdf}\par
+\begin{itemize}
+\item W1 validation-only within-date permutation; three repeats on up to 16 dates. Error bars show repeat SD, not confidence intervals. Largest reliance is outlined; it is not the most profitable feature.
+\item All-target PI, native coefficients/MDI/gain and fitted settings are retained in the appendix. Importance is shared across portfolio weights because the predictor is unchanged.
+\end{itemize}
+\par\bigskip
+\pageheading{Random Forest: All Retained Constructions}{Monthly candidate refresh; CAGR values in percent; best value marked down each weight column}
+\begin{itemize}
+\item Average of 150 shallow randomized trees; captures nonlinear relationships. Inputs are lagged 1/3/12/26W returns, 60D volatility, log30D volume, logweekly cap and 4W cap change.
+\item Each K row is separately trained to that target. ML has simultaneous multihorizon features, not one scalar J; extra S=0 plus the one-day information lag. Static uses W1; cohorts use W4.
+\end{itemize}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+K / method & EW & MOM & IVOL & VW\\\midrule
+K=R D1 & \cellcolor[HTML]{D9EFB7}+19.9 & \cellcolor[HTML]{C8E8B1}+24.4 & \cellcolor[HTML]{F2FACC}+11.2 & \cellcolor[HTML]{F1F9CB}+11.6\\
+K=R D3 & \cellcolor[HTML]{B9E1AF}+28.6 & \cellcolor[HTML]{AEDCAD}+31.0 & \cellcolor[HTML]{C3E5B0}+25.9 & \cellcolor[HTML]{FEE6BB}-5.3\\
+K=R D5 & \cellcolor[HTML]{7EB79B}+45.1 & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+85.6}}} & \cellcolor[HTML]{B5DFAE}+29.4 & \cellcolor[HTML]{C6E6B0}+25.4\\
+K=R D10 & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+52.8}}} & \cellcolor[HTML]{7AB097}+63.3 & \cellcolor[HTML]{80BB9D}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+43.9}}} & \cellcolor[HTML]{ACDBAD}+31.5\\
+K=R W1 & \cellcolor[HTML]{8CCBA5}+38.2 & \cellcolor[HTML]{7BB298}+46.6 & \cellcolor[HTML]{AFDDAE}+30.9 & \cellcolor[HTML]{BAE1AF}+28.2\\
+K=R W2 & \cellcolor[HTML]{C4E6B0}+25.5 & \cellcolor[HTML]{B2DEAE}+30.2 & \cellcolor[HTML]{EEF8C7}+13.0 & \cellcolor[HTML]{F6FBD2}+9.8\\
+K=R W4 & \cellcolor[HTML]{7AB097}+50.3 & \cellcolor[HTML]{7AB097}+50.2 & \cellcolor[HTML]{87C8A3}+39.5 & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+55.7}}}\\
+K=R W8 & \cellcolor[HTML]{7AB097}+51.0 & \cellcolor[HTML]{7EB79B}+45.2 & \cellcolor[HTML]{D4EDB4}+21.4 & \cellcolor[HTML]{86C5A2}+40.4\\
+K=R W12 & \cellcolor[HTML]{DAEFB7}+19.8 & \cellcolor[HTML]{D3ECB3}+21.7 & \cellcolor[HTML]{D1EBB2}+22.2 & \cellcolor[HTML]{FFFEDC}+5.5\\
+K=R M1 & \cellcolor[HTML]{A0D5AA}+34.0 & \cellcolor[HTML]{7DB59A}+45.6 & \cellcolor[HTML]{F5FBCF}+10.2 & \cellcolor[HTML]{7EB79B}+45.1\\
+K=R M3 & \cellcolor[HTML]{F4FACE}+10.6 & \cellcolor[HTML]{D7EEB6}+20.5 & \cellcolor[HTML]{FEDCB2}-8.4 & \cellcolor[HTML]{87C7A3}+39.8\\
+K=R M6 & \cellcolor[HTML]{BFE4B0}+26.8 & \cellcolor[HTML]{B3DEAE}+29.7 & \cellcolor[HTML]{CDEAB1}+23.4 & \cellcolor[HTML]{E9F6C1}+14.8\\
+Static & \cellcolor[HTML]{DCF0B9}+19.0 & \cellcolor[HTML]{E5F4BF}+16.3 & \cellcolor[HTML]{DBF0B8}+19.3 & \cellcolor[HTML]{F1F9CA}+11.8\\
+K4W/R1W & \cellcolor[HTML]{9ED4AA}+34.4 & \cellcolor[HTML]{8DCCA5}+37.8 & \cellcolor[HTML]{C8E8B1}+24.7 & \cellcolor[HTML]{A9DAAC}+32.0\\
+K4W/R2W & \cellcolor[HTML]{8CCBA5}+38.1 & \cellcolor[HTML]{8DCCA5}+38.0 & \cellcolor[HTML]{BBE2AF}+27.9 & \cellcolor[HTML]{ABDAAD}+31.8\\
+BTC benchmark & -9.94\% & -9.94\% & -9.94\% & -9.94\%\\
+\bottomrule\end{tabular}\par\medskip
+\includegraphics[width=.95\linewidth]{assets/Importance_Random_Forest.pdf}\par
+\begin{itemize}
+\item W1 validation-only within-date permutation; three repeats on up to 16 dates. Error bars show repeat SD, not confidence intervals. Largest reliance is outlined; it is not the most profitable feature.
+\item All-target PI, native coefficients/MDI/gain and fitted settings are retained in the appendix. Importance is shared across portfolio weights because the predictor is unchanged.
+\end{itemize}
+\par\bigskip
+\pageheading{XGBoost: All Retained Constructions}{Monthly candidate refresh; CAGR values in percent; best value marked down each weight column}
+\begin{itemize}
+\item Sequential boosted trees fit residual ranking patterns with regularization. Inputs are lagged 1/3/12/26W returns, 60D volatility, log30D volume, logweekly cap and 4W cap change.
+\item Each K row is separately trained to that target. ML has simultaneous multihorizon features, not one scalar J; extra S=0 plus the one-day information lag. Static uses W1; cohorts use W4.
+\end{itemize}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+K / method & EW & MOM & IVOL & VW\\\midrule
+K=R D1 & \cellcolor[HTML]{D3ECB3}+21.6 & \cellcolor[HTML]{CAE8B1}+24.1 & \cellcolor[HTML]{F4FACE}+10.5 & \cellcolor[HTML]{FFFAD5}+3.2\\
+K=R D3 & \cellcolor[HTML]{90CEA6}+37.4 & \cellcolor[HTML]{97D1A8}+35.9 & \cellcolor[HTML]{84C3A1}+41.0 & \cellcolor[HTML]{FFF5CC}+0.6\\
+K=R D5 & \cellcolor[HTML]{7AB097}+58.5 & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+82.2}}} & \cellcolor[HTML]{7AB097}+48.8 & \cellcolor[HTML]{83C09F}+42.3\\
+K=R D10 & \cellcolor[HTML]{7AB097}+56.5 & \cellcolor[HTML]{7AB097}+73.9 & \cellcolor[HTML]{83C1A0}+41.9 & \cellcolor[HTML]{B1DDAE}+30.6\\
+K=R W1 & \cellcolor[HTML]{7AB097}+54.2 & \cellcolor[HTML]{7AB097}+65.7 & \cellcolor[HTML]{7AB097}+48.3 & \cellcolor[HTML]{C6E6B0}+25.3\\
+K=R W2 & \cellcolor[HTML]{7AB097}+53.7 & \cellcolor[HTML]{7AB097}+54.1 & \cellcolor[HTML]{85C4A1}+40.7 & \cellcolor[HTML]{CFEAB1}+23.0\\
+K=R W4 & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+64.5}}} & \cellcolor[HTML]{7AB097}+74.0 & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+53.8}}} & \cellcolor[HTML]{9ED4AA}+34.5\\
+K=R W8 & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q\\
+K=R W12 & \cellcolor[HTML]{F7FCD3}+9.2 & \cellcolor[HTML]{EAF6C2}+14.5 & \cellcolor[HTML]{F3FACD}+10.9 & \cellcolor[HTML]{FEDEB4}-7.7\\
+K=R M1 & \cellcolor[HTML]{BBE2AF}+28.0 & \cellcolor[HTML]{80BB9D}+43.6 & \cellcolor[HTML]{FEFFDC}+6.4 & \cellcolor[HTML]{87C7A3}+39.9\\
+K=R M3 & \cellcolor[HTML]{EFF8C8}+12.7 & \cellcolor[HTML]{C8E8B1}+24.6 & \cellcolor[HTML]{FEE3B8}-6.4 & \cellcolor[HTML]{7EB79B}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+44.9}}}\\
+K=R M6 & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q\\
+Static & \cellcolor[HTML]{E1F2BC}+17.4 & \cellcolor[HTML]{E5F4BF}+16.0 & \cellcolor[HTML]{E2F3BD}+17.3 & \cellcolor[HTML]{F3FACD}+10.8\\
+K4W/R1W & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q\\
+K4W/R2W & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q\\
+BTC benchmark & -9.94\% & -9.94\% & -9.94\% & -9.94\%\\
+\bottomrule\end{tabular}\par\medskip
+\includegraphics[width=.95\linewidth]{assets/Importance_XGBoost.pdf}\par
+\begin{itemize}
+\item W1 validation-only within-date permutation; three repeats on up to 16 dates. Error bars show repeat SD, not confidence intervals. Largest reliance is outlined; it is not the most profitable feature.
+\item All-target PI, native coefficients/MDI/gain and fitted settings are retained in the appendix. Importance is shared across portfolio weights because the predictor is unchanged.
+\end{itemize}
+\par\bigskip
+\pageheading{LightGBM: All Retained Constructions}{Monthly candidate refresh; CAGR values in percent; best value marked down each weight column}
+\begin{itemize}
+\item Leaf-wise boosted trees with constrained complexity and regularization. Inputs are lagged 1/3/12/26W returns, 60D volatility, log30D volume, logweekly cap and 4W cap change.
+\item Each K row is separately trained to that target. ML has simultaneous multihorizon features, not one scalar J; extra S=0 plus the one-day information lag. Static uses W1; cohorts use W4.
+\end{itemize}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+K / method & EW & MOM & IVOL & VW\\\midrule
+K=R D1 & \cellcolor[HTML]{DBF0B8}+19.3 & \cellcolor[HTML]{D5EDB5}+20.9 & \cellcolor[HTML]{FCFED9}+7.3 & \cellcolor[HTML]{FDFEDB}+6.8\\
+K=R D3 & \cellcolor[HTML]{89CAA4}+38.7 & \cellcolor[HTML]{7EB79B}+45.0 & \cellcolor[HTML]{97D1A8}+35.8 & \cellcolor[HTML]{FEEEC2}-2.6\\
+K=R D5 & \cellcolor[HTML]{7DB59A}+45.7 & \cellcolor[HTML]{7AB097}+72.3 & \cellcolor[HTML]{B9E1AF}+28.5 & \cellcolor[HTML]{DAEFB7}+19.9\\
+K=R D10 & \cellcolor[HTML]{7AB097}+58.1 & \cellcolor[HTML]{7AB097}+59.4 & \cellcolor[HTML]{7EB69A}+45.2 & \cellcolor[HTML]{DBF0B8}+19.5\\
+K=R W1 & \cellcolor[HTML]{7AB097}+54.3 & \cellcolor[HTML]{7AB097}+62.4 & \cellcolor[HTML]{7BB198}+47.0 & \cellcolor[HTML]{82BF9F}+42.4\\
+K=R W2 & \cellcolor[HTML]{84C3A1}+41.2 & \cellcolor[HTML]{83C09F}+42.2 & \cellcolor[HTML]{C7E7B0}+25.0 & \cellcolor[HTML]{FFFDDA}+4.9\\
+K=R W4 & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+83.4}}} & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+81.7}}} & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+73.7}}} & \cellcolor[HTML]{7AB097}+49.9\\
+K=R W8 & \cellcolor[HTML]{7AB097}+47.9 & \cellcolor[HTML]{80BB9D}+43.6 & \cellcolor[HTML]{7BB298}+46.6 & \cellcolor[HTML]{84C3A1}+41.2\\
+K=R W12 & \cellcolor[HTML]{ECF7C4}+14.0 & \cellcolor[HTML]{E5F4BF}+16.3 & \cellcolor[HTML]{E2F3BD}+17.0 & \cellcolor[HTML]{F5FBD0}+9.9\\
+K=R M1 & \cellcolor[HTML]{B2DEAE}+30.2 & \cellcolor[HTML]{7BB198}+46.8 & \cellcolor[HTML]{F8FCD5}+8.6 & \cellcolor[HTML]{D4EDB4}+21.4\\
+K=R M3 & \cellcolor[HTML]{7EB79B}+45.0 & \cellcolor[HTML]{7AB097}+54.1 & \cellcolor[HTML]{8DCCA5}+37.8 & \cellcolor[HTML]{7AB097}\textcolor{red}{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}\fbox{\textcolor{black}{+64.1}}}\\
+K=R M6 & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q\\
+Static & \cellcolor[HTML]{E3F3BD}+16.8 & \cellcolor[HTML]{E7F5C0}+15.4 & \cellcolor[HTML]{E4F4BE}+16.5 & \cellcolor[HTML]{F5FBCF}+10.4\\
+K4W/R1W & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q\\
+K4W/R2W & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q & \cellcolor[HTML]{EEEEEE}Q\\
+BTC benchmark & -9.94\% & -9.94\% & -9.94\% & -9.94\%\\
+\bottomrule\end{tabular}\par\medskip
+\includegraphics[width=.95\linewidth]{assets/Importance_LightGBM.pdf}\par
+\begin{itemize}
+\item W1 validation-only within-date permutation; three repeats on up to 16 dates. Error bars show repeat SD, not confidence intervals. Largest reliance is outlined; it is not the most profitable feature.
+\item All-target PI, native coefficients/MDI/gain and fitted settings are retained in the appendix. Importance is shared across portfolio weights because the predictor is unchanged.
+\end{itemize}
+\par\bigskip
+\pageheading{Regressions and Feature Explanation Methods}{Monthly candidate refresh throughout; daily/weekly/calendar-month holdings retained}
+\begin{itemize}
+\item \textbf{BTC regression:} daily portfolio return on BTC return plus intercept; OLS with HAC30 uncertainty. Beta measures market exposure, alpha is the conditional intercept, adjusted R-squared is fitted explanatory power.
+\item \textbf{Linear/Ridge/LASSO predictive regressions} forecast future cross-sectional rank using eight lagged features; coefficients are standardized score units, not pricing-factor return premia.
+\item \textbf{PI (Permutation Importance): performed.} Shuffle one feature across coins within each validation date with the fitted model fixed; measure mean rank-IC drop and rank-MSE increase. All 84 fitted targets, eight features, three repeats; correlation can share or mask importance.
+\item \textbf{MDI (Mean Decrease in Impurity): retained for Decision Tree and Random Forest.} In-sample split reduction; can favor flexible/correlated inputs. XGBoost/LightGBM native values are gain, not MDI.
+\item \textbf{LIME and SHAP: not run.} They explain individual predictions relative to a local neighborhood/background. Existing PI or gain must not be relabeled SHAP. These methods do not establish causal factors or tradable alpha.
+\item Predictive IC uses date-level HAC/block methods; overlapping labels require overlap-aware lags. Long holding horizons have few independent cycles; daily HAC does not create additional independent outcomes.
+\end{itemize}
+\par\bigskip
+\pageheading{Corrected Signals in the Retained Monthly Grid}{Monthly candidate refresh throughout; daily/weekly/calendar-month holdings retained}
+\begin{itemize}
+\item 6 model construction rows have positive BTC alpha with p<0.05 after the 336-path monthly-only correction. Related weights/horizons are correlated; this is not a count of independent discoveries.
+\item The search scope was narrowed after viewing historical results. A smaller correction does not make this newly untouched evidence. Report raw p, correction scope and coverage limitations together.
+\item M6 has only about four nominal holding cycles in a two-year test. Long-horizon alpha diagnostics are especially fragile.
+\end{itemize}
+\begin{tabular}{@{}lllrrr@{}}\toprule
+Model & K & Weight & Gross & CAGR & p336\\\midrule
+Decision Tree & M6 & MOM & +85.55\% & +36.22\% & 0.0013\\
+LASSO & M6 & VW & +72.53\% & +31.35\% & 0.0064\\
+Linear Regression & M6 & VW & +74.91\% & +32.25\% & 0.0136\\
+Random Forest & M6 & MOM & +68.35\% & +29.75\% & 0.0202\\
+Ridge & M6 & VW & +74.91\% & +32.25\% & 0.0136\\
+LightGBM & W4 & EW & +236.35\% & +83.40\% & 0.0157\\
+\bottomrule\end{tabular}\par\medskip
+\par\bigskip
+\pageheading{Missing Quotes, Risk and Research Conclusions}{Monthly candidate refresh throughout; daily/weekly/calendar-month holdings retained}
+\begin{itemize}
+\item \textbf{Q is missing held quote, not bankruptcy or zero.} A coin already held lacks a valid subsequent return quote, so the full-period path stops. CSV failure IDs/dates remain available. Related strategies may share one failure event.
+\item \textbf{Risk reporting:} daily variance/volatility, Sharpe/Sortino, MDD, tail quantiles, expected shortfall, time underwater, turnover, beta and alpha. Coin-level IVOL is tested; portfolio volatility targeting and calibrated costs remain deferred until historical universe and execution gates are reproducible.
+\item \textbf{No general robust momentum premium is established.} Monthly fixed-rule and model results vary by horizon and weighting. ML predictions combine size, liquidity, volatility and momentum; they do not isolate a pure momentum factor.
+\item \textbf{Benchmark: BTC buy-and-hold.} Compare the same test dates and both cumulative and annualized returns, plus drawdowns and exposure. Cumulative return is over the entire two-year test; CAGR is annualized.
+\item \textbf{Color/outline rules:} soft common red/green scales per metric; clipped color endpoints do not change printed numbers. One thin unfilled red outline marks the best complete result down each column; first displayed tie. BTC/Q/X/C never win a strategy comparison.
+\item \textbf{Next steps:} complete constituent/terminal-quote audit, check migrations and shortability, freeze a genuinely later test; then assess calibrated costs, crashes and portfolio scaling. Missing paths must not be silently removed or forward-filled.
+\end{itemize}
+\par\bigskip\pageheading{Complete Monthly Results Appendix}{All returns are gross; BTC buy-and-hold is the benchmark.}
+\begin{itemize}
+\item 2,976 rule test paths; 336 model constructions; 64 overlapping cohorts; 32 static controls. Daily/weekly/calendar-month J/S/K all retained. Candidate universe refresh is monthly only.
+\item Units in tables: percent. Q=missing held quote, X=exhausted NAV, C=cash-only; gray is unavailable, not a zero. One best complete value per numeric column is outlined; ties use first display order.
+\end{itemize}
+\end{document}

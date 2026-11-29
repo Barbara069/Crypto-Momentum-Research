@@ -1,0 +1,45 @@
+{
+  "universe_refresh": "monthly",
+  "rule_test_paths": 2976,
+  "model_test_paths": 336,
+  "cohort_test_paths": 64,
+  "static_test_paths": 32,
+  "all_test_constructions": 3408,
+  "combined_stage_rows": 9360,
+  "model_target_fits": 84,
+  "benchmark": "BTC buy-and-hold",
+  "retrospective": true,
+  "removed_experiments": "Non-monthly universe refresh branches removed at user request. Raw source quotes/cap snapshots retained for provenance.",
+  "correction_scope": "Rule 2976; model 336; cohort 64; static 32; primary weekly models 7; target IC 84. Reduced retrospective scope is not a newly untouched test.",
+  "overview_pages": 12,
+  "appendix_pages": 37,
+  "complete_report_pages": 49,
+  "checks": {
+    "both_notebooks_fresh_kernel_executed": true,
+    "all_result_universes_monthly": true,
+    "all_9360_combined_rows_verified": true,
+    "data_contract_hashes_verified": true,
+    "original_five_weekly_EW_returns_reproduced": true,
+    "no_removed_refresh_labels_in_report": true
+  },
+  "sha256": {
+    "02_CMC_Momentum_Research.ipynb": "efe22d5dc5e90d0c247b3dae05cc0c287a6aad975ab855dafa5a7d5603ac6211",
+    "01_CMC_Data_Pipeline.ipynb": "0983eb02128eaa116dfa761706d3cbde01722c0330696a9b28bfbe5b5e35c00e",
+    "Crypto_Momentum_Research_Summary.pdf": "515b483776d4d40a5d33b03eeddb0703bd13b06d4496fad24e4c1d3feaa17645"
+  },
+  "layout_revision": {
+    "previous_pages": 91,
+    "current_pages": 49,
+    "numerical_cells_preserved": {
+      "cell_color_counts_preserved": {
+        "Crypto_Momentum_Research_Summary.tex": 441,
+        "Full_JSK_Results_Appendix.tex": 10224
+      },
+      "only_typesetting_changed": true,
+      "rule_table_rows_per_family": 124,
+      "paired_rule_rows_per_panel": 62
+    },
+    "all_pages_rendered": true,
+    "visual_review": "Page contact sheets and full-size representative paired tables, regression/importance summaries and final pages inspected. No overfull warnings."
+  }
+}

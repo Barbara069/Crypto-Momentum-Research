@@ -1,0 +1,17 @@
+[
+  {
+    "universe":"monthly",
+    "status":"COMPLETE",
+    "paths":1368
+  },
+  {
+    "universe":"monthly",
+    "status":"MISSING_HELD_QUOTE",
+    "paths":1600
+  },
+  {
+    "universe":"monthly",
+    "status":"NAV_EXHAUSTED",
+    "paths":8
+  }
+]

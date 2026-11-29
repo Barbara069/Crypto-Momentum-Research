@@ -1,0 +1,7 @@
+{
+  "cohort_dollar_NAV_aggregation": true,
+  "missing_sleeve_propagates_unavailable": true,
+  "original_W1_family_parity": true,
+  "static_initial_target_parity": true,
+  "static_zero_and_missing_checks": true
+}

@@ -1,0 +1,14 @@
+{
+  "universe_refresh": "monthly",
+  "rule_test_paths": 2976,
+  "model_test_paths": 336,
+  "cohort_test_paths": 64,
+  "static_test_paths": 32,
+  "all_test_constructions": 3408,
+  "combined_stage_rows": 9360,
+  "model_target_fits": 84,
+  "benchmark": "BTC buy-and-hold",
+  "retrospective": true,
+  "removed_experiments": "Non-monthly universe refresh branches removed at user request. Raw source quotes/cap snapshots retained for provenance.",
+  "correction_scope": "Rule 2976; model 336; cohort 64; static 32; primary weekly models 7; target IC 84. Reduced retrospective scope is not a newly untouched test."
+}
