@@ -1,43 +1,85 @@
 # Crypto Momentum Research
 
-Monthly-refresh-only crypto momentum research using CoinMarketCap (CMC) data. **BTC buy-and-hold is the benchmark.**
+**BTC buy-and-hold is the benchmark.** This repository contains the latest monthly-refresh-only notebooks, saved results and numbered PDF reports.
 
-## Start here
+## 1. Short report
 
-- [Complete report — 49 pages](Crypto_Momentum_CMC_Only_5_2_2/output/pdf/Crypto_Momentum_Research_Summary.pdf)
-- [Short overview — 12 pages](Crypto_Momentum_CMC_Only_5_2_2/output/pdf/Presentation_Overview.pdf)
-- [Full numerical appendix — 37 pages](Crypto_Momentum_CMC_Only_5_2_2/output/pdf/Full_JSK_Results_Appendix.pdf)
-- [01 — Data import, validation and audit](Crypto_Momentum_CMC_Only_5_2_2/01_CMC_Data_Pipeline.ipynb)
-- [02 — Strategies, models, regressions and results](Crypto_Momentum_CMC_Only_5_2_2/02_CMC_Momentum_Research.ipynb)
-- [Complete results CSV](Crypto_Momentum_CMC_Only_5_2_2/output/tables/Comprehensive_All_Results.csv)
-- [Workflow and methods](Crypto_Momentum_CMC_Only_5_2_2/Workflow_Plan.md)
+### 1.1 Research question
 
-## What is tested
+Does ranking crypto winners versus losers earn a return premium, which formation/skip/holding periods matter, and do combined signals improve the ranking? We compare fixed momentum/reversal rules with seven predictive models, then examine market exposure, drawdown, turnover and feature importance.
 
-- Historical **monthly top-100 candidate refresh**, followed by documented stablecoin/wrapped-duplicate exclusions and eligibility checks. Other universe-refresh schedules are excluded from the active study.
-- CMC daily USD reference close and aggregate 24-hour USD volume; weekly historical market caps with an assumed two-day availability lag and eight-day expiry. Monthly refresh is separate from portfolio rebalancing and holding periods.
-- 124 daily/weekly/calendar-month formation (**J**), extra skip (**S**) and holding (**K**) combinations. Cross-sectional and time-series momentum/reversal; equal weight, momentum-strength, inverse-volatility and weekly-market-cap weights.
-- Linear Regression, Ridge, LASSO, Decision Tree, Random Forest, XGBoost and LightGBM; each trained for 12 forward target horizons using eight lagged features. Static baskets and K4W/R1W or R2W overlapping cohorts are included.
-- **3,408 test constructions:** 2,976 rule paths + 336 model paths + 64 cohort paths + 32 static controls. The combined CSV has **9,360 train/validation/test result rows**.
-- Validation permutation importance, native standardized coefficients/tree impurity/boosting gain, and full weekly portfolio/BTC regressions with HAC uncertainty. LIME and SHAP were not run.
+### 1.2 Data and evaluation
 
-## Dates and interpretation
+- **Sources:** CoinMarketCap (CMC) daily USD reference close and aggregate 24-hour USD volume; weekly historical market caps. These are vendor reference prices, not exchange execution prices.
+- **Universe:** historical top-100 candidates refreshed **monthly**, followed by documented stablecoin/wrapped-duplicate exclusions and price/history/liquidity checks. Monthly candidate refresh is separate from portfolio holding and rebalancing.
+- **Availability:** weekly caps use an assumed two-day lag and eight-day expiry, with no current-cap fallback. Eligibility includes 182 positive-volume observations, 60-day volatility, 30 positive-volume days, a trailing 30-day median volume of at least $100,000, and at least 20 eligible coins.
+- **Chronological split:** train **2017-11-13–2022-11-13**; validation **2022-11-13–2024-11-13**; test **2024-11-13–2026-11-13**, UTC and end excluded. The inspected history is **retrospective**, not a pristine unseen test.
 
-| Stage | UTC interval, end excluded |
-|---|---|
-| Train | 2017-11-13 to 2022-11-13 |
-| Validation | 2022-11-13 to 2024-11-13 |
-| Test | 2024-11-13 to 2026-11-13 |
+### 1.3 Strategies and models
 
-- The history has been inspected: these are **retrospective**, coverage-conditional results, not a pristine unseen test.
-- Returns are **gross reference-price simulations**, before trading costs, spread, financing or borrow. Historical universe completeness, delisting/migration continuity and executable shortability remain unverified.
-- **Q** means a missing held quote stopped the path; it is neither zero return nor proof of bankruptcy. **X** means exhausted NAV. Missing outcomes are not filled with fabricated returns.
-- Report percentages differ from CSV decimal units. CAGR is annualized; cumulative return spans the full test. Red outlines mark the best complete value in each column, excluding BTC and unavailable paths; they are descriptive, not validation selection or significance.
+- **Fixed rules:** 124 daily, weekly and calendar-month combinations of formation **J**, extra skip **S** and holding **K**. Cross-sectional momentum ranks coins against each other; time-series momentum follows each coin's own return sign. Reversal independently simulates the opposite direction.
+- **Construction:** equal weight (EW), momentum-strength weight (MOM), inverse-volatility weight (IVOL) and available weekly-market-cap weight (VW). Cross-sectional portfolios initially allocate 50% of net asset value (NAV) long and 50% short. Main rebalancing uses **R=K**; additional controls fix **K=4 weeks** with **R=1 or 2 weeks**, or freeze an initial static basket.
+- **Models:** Linear Regression, Ridge, LASSO, Decision Tree, Random Forest, XGBoost and LightGBM. Each predicts a future cross-sectional rank at one of 12 horizons using lagged 1/3/12/26-week returns, 60-day volatility, log30-day volume, logweekly cap and four-week cap change. Models have simultaneous lookbacks rather than a single scalar J.
+- **Scope:** 2,976 rule test paths +336 model constructions +64 overlapping cohorts +32 static controls = **3,408 test constructions**. The combined train/validation/test export contains **9,360 rows**. Fitting and hyperparameter selection use train/validation; reported test leaders do not replace frozen choices.
 
-## Run locally
+### 1.4 Results against BTC
 
-1. Use Python 3.13 and install the environment with `python -m pip install -r requirements.txt`.
-2. Read the [data requirements](Crypto_Momentum_CMC_Only_5_2_2/data/README.md). Raw CMC caches, validated market panels and runtime checkpoints are deliberately **not committed**. They must be restored or rebuilt before full execution; the saved notebook outputs and result tables can be read without them.
-3. Set the working directory to `Crypto_Momentum_CMC_Only_5_2_2/` and run notebook **01**, then notebook **02**, each from a fresh kernel. Each notebook contains its own code; neither executes the other.
+The following results use the **same two-year test**. All returns are **gross**. The seven model rows predict one-week ranks, rebalance weekly, use equal weights within the top/bottom 10% tails, and update candidate membership monthly. The fixed-rule lock is a different strategy: cross-sectional reversal with **J=8W, S=1W, K=R=2W**, 10% tails and weekly-cap weights.
 
-No API keys, local credentials, raw market-data caches or fitted model binaries are included.
+| Strategy / model | Cumulative gross return | Annualized CAGR | Maximum drawdown |
+|---|---:|---:|---:|
+| BTC buy-and-hold | -18.89% | -9.94% | -53.06% |
+| Monthly fixed-rule validation lock | +26.72% | +12.57% | -32.43% |
+| Linear Regression | +76.26% | +32.76% | -30.87% |
+| Ridge | +76.55% | +32.87% | -32.00% |
+| LASSO | +50.04% | +22.49% | -27.16% |
+| Decision Tree | +64.04% | +28.08% | -19.69% |
+| Random Forest | +90.96% | +38.19% | -35.17% |
+| XGBoost | +137.88% | +54.23% | -26.02% |
+| LightGBM | +138.12% | +54.31% | -21.63% |
+
+![Weekly models compared with the BTC benchmark](output/figures/weekly_models_vs_btc.png)
+
+- **The monthly fixed-rule validation lock returned +26.72%**, with 12.57% CAGR and −32.43% maximum drawdown.
+- **Random Forest was the weekly validation-selected family**, returning +90.96% in the inspected test. LightGBM and XGBoost returned about +138%, but their larger test returns do not justify replacing the validation choice.
+- **BTC returned −18.89%.** It is a directional long-only benchmark; long–short model returns must also be judged by exposure, volatility, drawdown and trading requirements.
+
+### 1.5 Regressions and feature importance
+
+- Portfolio returns are regressed on BTC returns with an intercept and heteroskedasticity- and autocorrelation-consistent (HAC) uncertainty. **BTC beta measures market exposure; alpha is the conditional intercept.** Neither equals a model's feature importance.
+- No primary weekly model's positive alpha passes the seven-family correction. Six model construction rows pass the narrower 336-path monthly-only alpha correction, but configurations are correlated, long holdings have few independent cycles, and retrospectively narrowing the scope is not fresh confirmation.
+- **Permutation importance (PI)** shuffles a feature across coins within validation dates while holding the fitted model fixed, measuring the decline in rank information coefficient (IC; Spearman correlation) and increase in rank MSE. The full export covers all eight features for all 84 model/target fits.
+- For weekly Random Forest, the largest observed PI contributions are **weekly market cap, three-week return and trading volume**. These are predictive model-reliance diagnostics, not causal factors or established return premia.
+- Native linear coefficients, Decision Tree/Random Forest mean decrease in impurity (**MDI**) and XGBoost/LightGBM gain are also retained. Local Interpretable Model-agnostic Explanations (**LIME**) and SHapley Additive exPlanations (**SHAP**) were not run.
+
+![Random Forest validation permutation importance](output/figures/random_forest_feature_importance.png)
+
+*Error bars show permutation-repeat standard deviation, not confidence intervals. A larger IC drop means greater fitted reliance, not higher trading profit.*
+
+### 1.6 Conclusions and limitations
+
+- **A general robust pure-momentum premium is not established.** Performance depends on horizon, weighting and construction; multivariate models combine momentum with size, liquidity and volatility information.
+- Missing historical constituents, delisting/migration continuity, original numeric vintage and executable short borrowing remain unverified. **Q** means a missing held quote stopped a path—not zero return or proof of bankruptcy. **X** means exhausted NAV. Failed outcomes are not fabricated or silently repaired.
+- All reported returns precede fees, spread, slippage, financing and borrow costs. Coin-level IVOL weighting is tested; calibrated costs and portfolio-level risk scaling remain deferred until the baseline and historical universe are reproducible.
+- The next step is to resolve coverage/terminal-quote and execution gaps, freeze a genuinely later evaluation, and assess cost and crash sensitivity. Gross reference-price returns are not established executable alpha.
+
+## 2. Reports, notebooks and full results
+
+- [Complete numbered report](output/pdf/Crypto_Momentum_Research_Summary.pdf)
+- [Short numbered overview](output/pdf/Presentation_Overview.pdf)
+- [Full numbered results appendix](output/pdf/Full_JSK_Results_Appendix.pdf)
+- [01 — Data import, validation and audit](01_CMC_Data_Pipeline.ipynb)
+- [02 — Strategies, models, regressions and results](02_CMC_Momentum_Research.ipynb)
+- [Complete results CSV](output/tables/Comprehensive_All_Results.csv)
+- [Feature importance for all models and targets](output/tables/All_Model_Feature_Importance.csv)
+- [Workflow and methods](Workflow_Plan.md)
+
+PDF sections use **1–10**, with model subsections **7.1–7.7**. Appendices **A–F** organize full J/S/K tables, model constructions, cohort/static controls, BTC regressions, feature importance and fitted settings. Soft heatmaps and per-column red outlines are descriptive comparisons; they do not represent significance or validation selection.
+
+## 3. Run locally
+
+1. Use Python 3.13 and install dependencies with `python -m pip install -r requirements.txt`.
+2. Read the [local data requirements](data/README.md). Raw CMC caches, validated market panels and runtime checkpoints are deliberately **not committed**; full execution requires restoring or rebuilding the dated inputs. Saved notebook outputs and exported results can be read without them.
+3. Run notebook **01**, then **02**, from the **repository root**, each with a fresh kernel. No enclosing project folder is required. Each notebook contains its own code; neither executes the other.
+
+No API keys, local credentials, raw market-data caches, fitted model binaries or LaTeX sources are included.

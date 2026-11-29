@@ -1,0 +1,24 @@
+{
+  "source_project": "Crypto_Momentum_CMC_Only_5_2_2",
+  "notebooks": [
+    {
+      "file": "02_CMC_Momentum_Research.ipynb",
+      "sha256": "324a76a5af8889d25a644d69453e87d31468772d4f6d3d8db1e20cbbcb8133f4",
+      "code_cells": 52,
+      "root_directory_check_updated": true
+    },
+    {
+      "file": "01_CMC_Data_Pipeline.ipynb",
+      "sha256": "c98bca8f70a4aea4733066e1e807398efd1c01d70ee0871f116e07db1ffe616e",
+      "code_cells": 8,
+      "root_directory_check_updated": true
+    }
+  ],
+  "report_sha256": "f1ccfb4784d6e026ba85decfb2414b034bfa0657cba86d37f0397ec16e43edb9",
+  "published_report_pages": 49,
+  "credential_assignment_scan": "PASS",
+  "raw_caches_excluded": true,
+  "note": "Research code/results retained; notebook working-directory assertion updated for the flat repository layout. Code parsed and saved outputs checked; models not refitted for this path-only change.",
+  "repository_layout": "root",
+  "report_section_numbering": "1\u201310 / 7.1\u20137.7 / appendices A\u2013F"
+}

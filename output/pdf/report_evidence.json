@@ -23,9 +23,9 @@
     "no_removed_refresh_labels_in_report": true
   },
   "sha256": {
-    "02_CMC_Momentum_Research.ipynb": "efe22d5dc5e90d0c247b3dae05cc0c287a6aad975ab855dafa5a7d5603ac6211",
-    "01_CMC_Data_Pipeline.ipynb": "0983eb02128eaa116dfa761706d3cbde01722c0330696a9b28bfbe5b5e35c00e",
-    "Crypto_Momentum_Research_Summary.pdf": "515b483776d4d40a5d33b03eeddb0703bd13b06d4496fad24e4c1d3feaa17645"
+    "02_CMC_Momentum_Research.ipynb": "324a76a5af8889d25a644d69453e87d31468772d4f6d3d8db1e20cbbcb8133f4",
+    "01_CMC_Data_Pipeline.ipynb": "c98bca8f70a4aea4733066e1e807398efd1c01d70ee0871f116e07db1ffe616e",
+    "Crypto_Momentum_Research_Summary.pdf": "f1ccfb4784d6e026ba85decfb2414b034bfa0657cba86d37f0397ec16e43edb9"
   },
   "layout_revision": {
     "previous_pages": 91,
@@ -41,5 +41,13 @@
     },
     "all_pages_rendered": true,
     "visual_review": "Page contact sheets and full-size representative paired tables, regression/importance summaries and final pages inspected. No overfull warnings."
-  }
+  },
+  "section_numbering": {
+    "overview": "1\u201310, model subsections 7.1\u20137.7",
+    "appendix": "A.1\u2013A.24, B.1\u2013B.7, C.1\u2013C.3, D.1\u2013D.7, E.1\u2013E.7, F.1",
+    "numerical_cells_preserved": true,
+    "all_pages_rendered": true,
+    "visual_review": "All pages inspected through contact sheets; no overfull warnings."
+  },
+  "repository_layout": "Notebooks at repository root; no enclosing project folder."
 }
