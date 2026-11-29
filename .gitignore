@@ -22,3 +22,16 @@ __pycache__/
 *.log
 *.out
 *.toc
+
+# Publish finished reports only
+*.tex
+*.latex
+*.sty
+*.cls
+*.bib
+*.bst
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz

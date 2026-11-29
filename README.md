@@ -39,6 +39,5 @@ Monthly-refresh-only crypto momentum research using CoinMarketCap (CMC) data. **
 1. Use Python 3.13 and install the environment with `python -m pip install -r requirements.txt`.
 2. Read the [data requirements](Crypto_Momentum_CMC_Only_5_2_2/data/README.md). Raw CMC caches, validated market panels and runtime checkpoints are deliberately **not committed**. They must be restored or rebuilt before full execution; the saved notebook outputs and result tables can be read without them.
 3. Set the working directory to `Crypto_Momentum_CMC_Only_5_2_2/` and run notebook **01**, then notebook **02**, each from a fresh kernel. Each notebook contains its own code; neither executes the other.
-4. To rebuild the PDF, compile each `.tex` twice using `pdflatex` in `output/pdf/`. Save the summary PDF as `Presentation_Overview.pdf`, then combine it with `Full_JSK_Results_Appendix.pdf` to produce the complete `Crypto_Momentum_Research_Summary.pdf`. The LaTeX sources compile the separate parts; the complete report is the merged PDF.
 
 No API keys, local credentials, raw market-data caches or fitted model binaries are included.
