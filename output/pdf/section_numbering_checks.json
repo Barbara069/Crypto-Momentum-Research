@@ -22,7 +22,10 @@
       "12. IC, turnover and Wednesday rebalancing",
       "13. Concrete entry, exit and risk rules",
       "14. Results: gains come with trade-offs",
-      "15. A genuinely unseen model evaluation"
+      "15. A genuinely unseen model evaluation",
+      "16. Dynamic profit-taking and stop-loss rules",
+      "17. Results: lower drawdown is not a free improvement",
+      "18. Research decision and unseen evaluation boundary"
     ],
     "Full_JSK_Results_Appendix": [
       "A.1 CSM reversal / tail 10\\% / EW",

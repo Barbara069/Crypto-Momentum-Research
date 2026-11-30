@@ -1,0 +1,40 @@
+{
+  "scope": "Exploratory; no replacement of the already frozen prospective protocol",
+  "modes": {
+    "0": "Baseline, no price exit",
+    "1": "Fixed stop 2R / target 3R",
+    "2": "Dynamic trailing",
+    "3": "Trailing + MACD/RSI tightening",
+    "4": "Half at 2R + tightened trailing"
+  },
+  "initial_R": "clip(sigma28*sqrt(7),3%,12%) fixed at entry",
+  "initial_stop": "2R",
+  "trail_activation": "1.5R entry price return",
+  "normal_multiple": 2.0,
+  "weakening_multiple": 1.25,
+  "partial_target": "2R; halve scheduled target until full exit, no refill of that half",
+  "weekdays": [
+    "Sunday close",
+    "Wednesday close"
+  ],
+  "costs": {
+    "zero": [
+      0.0,
+      0.0
+    ],
+    "low": [
+      0.0005,
+      0.0015
+    ],
+    "peer_base": [
+      0.001,
+      0.003
+    ],
+    "stress": [
+      0.0025,
+      0.0075
+    ]
+  },
+  "universe": "monthly",
+  "signal_lag": "one day; previous known close -> following close execution"
+}

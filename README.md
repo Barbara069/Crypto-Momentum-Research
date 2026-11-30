@@ -106,3 +106,18 @@ Chapter 18 separates setup, IC, close-only execution, weekday/entry-exit experim
 - [Paired Wednesday checks](output/tables/Wednesday_vs_Sunday_Paired_Checks.csv)
 - [Entry/exit metrics and IC](output/tables/Trading_Entry_Exit_Strategy_Metrics_and_IC.csv)
 - [Frozen prospective protocol](output/tables/Prospective_Frozen_Protocol.json)
+
+## 6. Dynamic exit controls
+
+Research Notebook Chapter 19 adds 80 matched exploratory paths: two fixed signals, five exit controls, two weekdays and four fee scenarios. Stops use prior-close signals and next-close execution, not intraday fills. Initial R is fixed; trailing protection ratchets only favorably. Partial profit-taking halves the target once per entry episode and does not immediately refill it.
+
+For Wednesday RF/EW, dynamic trailing changes gross CAGR from 52.01% to 43.14%, gross maximum drawdown from -45.16% to -35.41%, and annual traded NAV from 26.37x to 41.46x. Assumed-fee CAGR falls from 42.31% to 29.93%. Fixed 2R/3R exits worsen gross drawdown to -51.15%. Partial profit-taking reduces drawdown further but cuts assumed-fee CAGR to 19.08%. More controls are not automatically better.
+
+**The frozen prospective protocol is unchanged.** These historical comparisons do not create a new unseen test or select a replacement model.
+
+![Dynamic exit comparison](output/figures/Dynamic_Exit_Comparison.png)
+
+- [All 80 dynamic-exit paths](output/tables/Dynamic_Exit_Strategy_Comparison.csv)
+- [Matched baseline differences](output/tables/Dynamic_Exit_Matched_Deltas.csv)
+- [Stop-price audit](output/tables/Dynamic_Exit_Stop_Audit.csv)
+- [Partial exit events](output/tables/Dynamic_Partial_Exit_Events.csv)

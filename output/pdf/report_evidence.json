@@ -11,9 +11,9 @@
   "retrospective": true,
   "removed_experiments": "Non-monthly universe refresh branches removed at user request. Raw source quotes/cap snapshots retained for provenance.",
   "correction_scope": "Rule 2976; model 336; cohort 64; static 32; primary weekly models 7; target IC 84. Reduced retrospective scope is not a newly untouched test.",
-  "overview_pages": 15,
+  "overview_pages": 17,
   "appendix_pages": 37,
-  "complete_report_pages": 52,
+  "complete_report_pages": 54,
   "checks": {
     "both_notebooks_fresh_kernel_executed": true,
     "all_result_universes_monthly": true,
@@ -23,9 +23,9 @@
     "no_removed_refresh_labels_in_report": true
   },
   "sha256": {
-    "02_CMC_Momentum_Research.ipynb": "da5dcf5033c457fceb5611adb65f46e0efa6a735aabed5e737360236bd2328f5",
+    "02_CMC_Momentum_Research.ipynb": "bd3e47ab5c13dd8e6b95cf75554b280408c16ee7ba2722c796a85d79db73fd64",
     "01_CMC_Data_Pipeline.ipynb": "c98bca8f70a4aea4733066e1e807398efd1c01d70ee0871f116e07db1ffe616e",
-    "Crypto_Momentum_Research_Summary.pdf": "427439ace7d7fefbb877ab4bc74c9d9e7726e281c9b64fa5d8af7667b2736e2d"
+    "Crypto_Momentum_Research_Summary.pdf": "db682467fd5b8d5c6fde3981329237c7a2772e708b41ab5aa3cae881a04a9587"
   },
   "layout_revision": {
     "previous_pages": 91,
@@ -43,7 +43,7 @@
     "visual_review": "Page contact sheets and full-size representative paired tables, regression/importance summaries and final pages inspected. No overfull warnings."
   },
   "section_numbering": {
-    "overview": "1-15; added trading extension 11-15",
+    "overview": "1-18; dynamic-exit extension 16-18",
     "appendix": "A.1\u2013A.24, B.1\u2013B.7, C.1\u2013C.3, D.1\u2013D.7, E.1\u2013E.7, F.1",
     "numerical_cells_preserved": true,
     "all_pages_rendered": true,
@@ -57,5 +57,13 @@
     "rendered_and_visually_checked_extension_pages": 3,
     "extra_tests": "lagged brake/cooldown and four weighting caps passed",
     "forward_status": "NOT_STARTED_AWAITING_NEW_UNSEEN_DATA"
+  },
+  "dynamic_exit_extension": {
+    "paths": 80,
+    "all_complete": true,
+    "fresh_kernel_runner": true,
+    "synthetic_accounting_tests": "PASS",
+    "prospective_protocol_unchanged": true,
+    "all_new_pages_rendered_and_reviewed": true
   }
 }
