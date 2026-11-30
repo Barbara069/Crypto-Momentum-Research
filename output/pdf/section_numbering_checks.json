@@ -17,7 +17,12 @@
       "8. Regressions and Feature Explanation Methods",
       "9. Corrected Signals in the Retained Monthly Grid",
       "10. Missing Quotes, Risk and Research Conclusions",
-      "Appendix Guide: A--F"
+      "Appendix Guide: A--F",
+      "11. Trading extension: optimization and costs",
+      "12. IC, turnover and Wednesday rebalancing",
+      "13. Concrete entry, exit and risk rules",
+      "14. Results: gains come with trade-offs",
+      "15. A genuinely unseen model evaluation"
     ],
     "Full_JSK_Results_Appendix": [
       "A.1 CSM reversal / tail 10\\% / EW",

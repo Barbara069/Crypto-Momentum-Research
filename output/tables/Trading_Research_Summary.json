@@ -1,0 +1,39 @@
+{
+  "purpose": "Exploratory historical trading extension; no new pristine historical test was created.",
+  "baseline_metrics_rows": 9360,
+  "rule_IC_rows": 744,
+  "existing_ML_IC_rows": 84,
+  "weekday_cases": 32,
+  "weekday_paths": 448,
+  "declared_weekday_pairs": 64,
+  "entry_exit_cases": 15,
+  "entry_exit_paths": 120,
+  "two_engine_paths": 8,
+  "test_dates": [
+    "2024-11-13 00:00:00+00:00",
+    "2026-11-13 00:00:00+00:00"
+  ],
+  "universe_refresh": "monthly",
+  "Wednesday_close_RF_gross_CAGR": 0.5200710047709292,
+  "Sunday_close_RF_gross_CAGR": 0.3841715853857486,
+  "Wednesday_vs_Sunday_RF_pair": {
+    "strategy": "Random Forest W1 EW",
+    "cost_scenario": "zero",
+    "Wednesday_minus_Sunday_mean_annual_arithmetic": 0.0994413835593747,
+    "HAC_t": 0.9041988709059491,
+    "raw_p": 0.3658899587973081,
+    "block_bootstrap_low": -0.09414611670454597,
+    "block_bootstrap_high": 0.29533317600994036,
+    "bootstrap_block_days": 14,
+    "CAGR_Wednesday": 0.5200710047709292,
+    "CAGR_Sunday": 0.3841715853857486,
+    "p_bonf_declared_pairs": 1.0
+  },
+  "new_engine_limit": "New study adds a one-day membership/cap-information lag and explicit first-calendar wait; compare within the new study, not directly with legacy boundary paths.",
+  "fees": "Rank<=20:10bps one-way; other/unknown rank:30bps; low5/15 and stress25/75. Assumed all-in trading friction; not measured fills.",
+  "units": "Returns and IC in decimals; traded NAV is full-L1 notional / pre-trade NAV. USD costs illustrate initial NAV100,000.",
+  "cost_gate": "Baseline full historical universe/borrow/executable-price gate remains unverified. Assumed net sensitivity is not a validated executable claim.",
+  "stops": "Previous-close trigger, next-close execution, actual reference-price gap allowed; daily close-only, no intraday stop fills.",
+  "unseen_status": "NOT_STARTED_AWAITING_NEW_UNSEEN_DATA",
+  "forward_protocol_id": "CMC_MONTHLY_FORWARD_V1_20261130T071559Z"
+}

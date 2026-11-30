@@ -83,3 +83,26 @@ PDF sections use **1–10**, with model subsections **7.1–7.7**. Appendices **
 3. Run notebook **01**, then **02**, from the **repository root**, each with a fresh kernel. No enclosing project folder is required. Each notebook contains its own code; neither executes the other.
 
 No API keys, local credentials, raw market-data caches, fitted model binaries or LaTeX sources are included.
+
+## 5. Trading extension: weekday, IC and risk rules
+
+Chapter 18 separates setup, IC, close-only execution, weekday/entry-exit experiments, forward evaluation and graphics. Universe refresh remains monthly; BTC buy-and-hold remains the benchmark.
+
+- RF/EW Wednesday-close gross CAGR **52.01%** versus Sunday **38.42%**. Paired HAC p=0.366, corrected p=1.000: Wednesday superiority is unproven.
+- Wednesday RF signal IC **0.1209**; annual full-L1 traded NAV **26.37x**. Full-risk overlay gross CAGR **8.56%**, MDD **-7.20%**; hypothetical fee CAGR **5.21%**. Risk controls trade return for exposure/risk reduction.
+- Added 744 rule IC rows, 448 weekday paths, 120 entry/exit paths and eight fixed-capital two-engine comparisons. Missing execution paths remain flagged, never filled as zero returns.
+- Entry controls use SMA20/RSI14; exits separately test volatility-based stops/targets/trails, time exits, BTC gates and a portfolio brake. All execute at the next close, allowing gaps.
+- Fee sensitivities use 0/0, 5/15, 10/30 and 25/75 one-way bps by rank group. These are assumptions, not measured executable net alpha. No funding/borrow is manufactured.
+- The new engine adds a full day of membership/cap-information lag and first-calendar wait: compare weekdays within the new study, not against legacy boundary paths.
+- Purged nested walk-forward remains retrospective. A frozen 26-week future protocol is **NOT_STARTED_AWAITING_NEW_UNSEEN_DATA**; earliest Wednesday-close execution is December 3, 2026 at 00:00 UTC, subject to fresh validated inputs. No automated task or orders are created.
+
+![Weekday comparison](output/figures/Trading_Weekday_Comparison.png)
+
+![Entry and exit ablations](output/figures/Trading_Entry_Exit_Ablations.png)
+
+- [All baseline metrics plus turnover](output/tables/All_Strategies_Extended_Metrics.csv)
+- [All rule J/S/K signal IC](output/tables/Rule_All_JSK_Signal_IC.csv)
+- [Weekday results and IC](output/tables/Weekday_All_Models_Weights_and_IC.csv)
+- [Paired Wednesday checks](output/tables/Wednesday_vs_Sunday_Paired_Checks.csv)
+- [Entry/exit metrics and IC](output/tables/Trading_Entry_Exit_Strategy_Metrics_and_IC.csv)
+- [Frozen prospective protocol](output/tables/Prospective_Frozen_Protocol.json)

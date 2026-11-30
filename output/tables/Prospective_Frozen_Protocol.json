@@ -1,0 +1,50 @@
+{
+  "protocol_id": "CMC_MONTHLY_FORWARD_V1_20261130T071559Z",
+  "frozen_at_UTC": "2026-11-30 07:15:59.114152+00:00",
+  "not_before_signal_cutoff_UTC": "2026-12-02 00:00:00+00:00",
+  "first_Wednesday_close_execution_UTC": "2026-12-03 00:00:00+00:00",
+  "evaluation_weeks": 26,
+  "return_status": "NOT_STARTED_AWAITING_NEW_UNSEEN_DATA",
+  "primary_arm": "Existing weekly RF/EW, Sunday close, monthly universe",
+  "challengers": [
+    "Same RF/EW at Wednesday close",
+    "Same Wednesday RF plus fixed full-risk entry/exit rules"
+  ],
+  "selection": "No candidate or threshold replacement during the 26-week evaluation. Safety/data incidents may suspend execution, never silently revise the strategy.",
+  "model": "Random Forest 150 trees, depth3, min_leaf50, max_features0.7; train-only transforms; seed42",
+  "prospective_fit": "Refit on all fully matured W1 complete-path historical labels in the frozen cache, using fixed previously selected architecture.",
+  "latest_training_label_end_UTC": "2026-11-09 00:00:00+00:00",
+  "training_rows": 39488,
+  "model_sha256": "d40d791cc3ccaf12210eced971f5c121d083ee8206324fe7ae3f9a750f595a97",
+  "features": [
+    "return_1w",
+    "return_3w",
+    "return_12w",
+    "return_26w",
+    "volatility_60d",
+    "log_volume_30d",
+    "log_weekly_market_cap",
+    "market_cap_change_4w"
+  ],
+  "universe_refresh": "monthly",
+  "feature_availability": "Every feature_available_at <= signal cutoff; no future labels in prediction inputs.",
+  "input_quote_status": "Frozen cache ends before the proposed forward start; refresh validated observations before generating any forward signal. No future return is calculated now.",
+  "scheduling": "No automatic task or real orders created; append-only prediction/order/quote logs must be supplied on actual future signal dates.",
+  "ledger": [
+    "protocol_id",
+    "model_sha256",
+    "signal_cutoff_UTC",
+    "feature_available_at",
+    "cmc_id",
+    "prediction",
+    "target_weight",
+    "execution_reference_close",
+    "missing_quote_flag",
+    "matured_label_end",
+    "realized_return"
+  ],
+  "inference": "Evaluate identical future dates, turnover and uncertainty. Challengers are secondary comparisons; apply correction across the two challengers. Do not stop early because performance looks favorable.",
+  "retraining": "No refit during the initial 26 weeks. Any later retraining cadence must be frozen before its next evaluation; purge by actual label_end for each horizon.",
+  "data_gates": "Prospective timing does not fix survivorship, missing terminal prices, borrow availability or execution-price coverage.",
+  "configuration_sha256": "ccd4161639ece65a0b61907ff64a154fa42c591246305a922f2b48240b0e92f3"
+}

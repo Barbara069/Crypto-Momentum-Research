@@ -1,0 +1,50 @@
+{
+  "purpose": "Exploratory historical diagnostics; no retrospective period is pristine unseen data.",
+  "universe_refresh": "monthly",
+  "benchmark": "BTC buy-and-hold",
+  "calendar": "Trade weekday refers to UTC daily close; Wednesday close is Thursday 00:00 UTC.",
+  "decision_lag": "Use features through the preceding close; execute at the next available daily reference close.",
+  "new_membership_lag_days": 1,
+  "gross_cap": 1.0,
+  "cost_scenarios_bps": {
+    "zero": [
+      0,
+      0
+    ],
+    "low": [
+      5,
+      15
+    ],
+    "peer_base": [
+      10,
+      30
+    ],
+    "stress": [
+      25,
+      75
+    ]
+  },
+  "cost_status": "Illustrative reference-price fee/slippage sensitivities only; not calibrated executable net returns.",
+  "funding": "NOT INCLUDED: no verified contract/funding mapping in the CMC-only study.",
+  "stop_rules": {
+    "vol_window_days": 28,
+    "R": "clip(lagged daily sigma * sqrt(7),0.03,0.12), fixed at entry",
+    "stop_loss_R": 2.0,
+    "take_profit_R": 3.0,
+    "trail_activation_R": 1.5,
+    "trail_distance_R": 1.5,
+    "max_age_days": 28,
+    "coin_cooldown_days": 7,
+    "portfolio_drawdown_brake": 0.1,
+    "portfolio_cooldown_days": 14
+  },
+  "indicators": {
+    "long": "prior close > SMA20 and RSI14 in [50,75]",
+    "short": "prior close < SMA20 and RSI14 in [25,50]",
+    "exit_long_RSI_below": 45,
+    "exit_short_RSI_above": 55
+  },
+  "triggers": "Daily-close decisions, next-close execution; no intraday high/low or threshold-price fills assumed.",
+  "trial_policy": "Fixed ablations; no test-return winner replaces the existing validation choice.",
+  "sha256": "4911b8d01cd3decd6152df2e546535d01c16670caba8da8c46176b2a73dc25fe"
+}

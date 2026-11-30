@@ -1,0 +1,111 @@
+strategy,cost_scenario,reason,closed_positions,mean_price_return,mean_holding_days
+B BTC trend votes,peer_base,rebalance exit,5,0.041934180490641834,75.6
+B BTC trend votes,zero,rebalance exit,5,0.041934180490641834,75.6
+C0 Raw14D,peer_base,eligibility exit,6,0.07184204452973923,12.5
+C0 Raw14D,peer_base,rebalance exit,160,0.04186794309649917,11.025
+C0 Raw14D,zero,eligibility exit,6,0.07184204452973923,12.5
+C0 Raw14D,zero,rebalance exit,160,0.04186794309649917,11.025
+C1 RiskAdjusted14D,peer_base,eligibility exit,6,0.06795484047268847,16.0
+C1 RiskAdjusted14D,peer_base,rebalance exit,163,0.03953255510551517,10.650306748466258
+C1 RiskAdjusted14D,zero,eligibility exit,6,0.06795484047268847,16.0
+C1 RiskAdjusted14D,zero,rebalance exit,163,0.03953255510551517,10.650306748466258
+C2 Blend75_25,peer_base,eligibility exit,6,0.12050171276423376,19.5
+C2 Blend75_25,peer_base,rebalance exit,140,0.06110397110245571,12.05
+C2 Blend75_25,zero,eligibility exit,6,0.12050171276423376,19.5
+C2 Blend75_25,zero,rebalance exit,140,0.06110397110245571,12.05
+C3 Blend plus BTC gate,peer_base,BTC gate exit,851,0.022206516694297167,5.27027027027027
+C3 Blend plus BTC gate,peer_base,eligibility exit,22,0.07620212267228503,7.7272727272727275
+C3 Blend plus BTC gate,peer_base,rebalance exit,566,-5.302991960625538e-05,10.351590106007068
+C3 Blend plus BTC gate,zero,BTC gate exit,851,0.022206516694297167,5.27027027027027
+C3 Blend plus BTC gate,zero,eligibility exit,22,0.07620212267228503,7.7272727272727275
+C3 Blend plus BTC gate,zero,rebalance exit,566,-5.302991960625538e-05,10.351590106007068
+C4 Blend plus entry indicators,peer_base,BTC gate exit,642,0.020047331163291382,4.6246105919003115
+C4 Blend plus entry indicators,peer_base,eligibility exit,21,0.07234527752179173,5.714285714285714
+C4 Blend plus entry indicators,peer_base,rebalance exit,468,-0.002680970449927408,8.69017094017094
+C4 Blend plus entry indicators,zero,BTC gate exit,642,0.020047331163291382,4.6246105919003115
+C4 Blend plus entry indicators,zero,eligibility exit,21,0.07234527752179173,5.714285714285714
+C4 Blend plus entry indicators,zero,rebalance exit,468,-0.002680970449927408,8.69017094017094
+C5 Blend plus time exit,peer_base,BTC gate exit,642,0.020047331163291382,4.6246105919003115
+C5 Blend plus time exit,peer_base,eligibility exit,21,0.07234527752179173,5.714285714285714
+C5 Blend plus time exit,peer_base,max age,2,0.17983758321955984,28.0
+C5 Blend plus time exit,peer_base,rebalance exit,466,-0.003836138424583102,8.57725321888412
+C5 Blend plus time exit,zero,BTC gate exit,642,0.020047331163291382,4.6246105919003115
+C5 Blend plus time exit,zero,eligibility exit,21,0.07234527752179173,5.714285714285714
+C5 Blend plus time exit,zero,max age,2,0.17983758321955984,28.0
+C5 Blend plus time exit,zero,rebalance exit,466,-0.003836138424583102,8.57725321888412
+C6 Blend plus stop loss,peer_base,BTC gate exit,641,0.019804412945436087,4.619344773790951
+C6 Blend plus stop loss,peer_base,eligibility exit,19,0.08234089457892745,5.894736842105263
+C6 Blend plus stop loss,peer_base,rebalance exit,424,0.021727864877121465,8.75
+C6 Blend plus stop loss,peer_base,stop loss,43,-0.25979936154682426,6.069767441860465
+C6 Blend plus stop loss,zero,BTC gate exit,641,0.019804412945436087,4.619344773790951
+C6 Blend plus stop loss,zero,eligibility exit,19,0.08234089457892745,5.894736842105263
+C6 Blend plus stop loss,zero,rebalance exit,424,0.021727864877121465,8.75
+C6 Blend plus stop loss,zero,stop loss,43,-0.25979936154682426,6.069767441860465
+C7 Blend plus take profit,peer_base,BTC gate exit,635,0.016431073839508405,4.546456692913385
+C7 Blend plus take profit,peer_base,eligibility exit,21,0.07234527752179173,5.714285714285714
+C7 Blend plus take profit,peer_base,rebalance exit,447,-0.027704606029659472,8.440715883668904
+C7 Blend plus take profit,peer_base,take profit,29,0.359269033482838,8.10344827586207
+C7 Blend plus take profit,zero,BTC gate exit,635,0.016431073839508405,4.546456692913385
+C7 Blend plus take profit,zero,eligibility exit,21,0.07234527752179173,5.714285714285714
+C7 Blend plus take profit,zero,rebalance exit,447,-0.027704606029659472,8.440715883668904
+C7 Blend plus take profit,zero,take profit,29,0.359269033482838,8.10344827586207
+C8 Blend plus trailing stop,peer_base,BTC gate exit,638,0.02008734433625137,4.572100313479623
+C8 Blend plus trailing stop,peer_base,eligibility exit,20,0.0692770990568218,5.5
+C8 Blend plus trailing stop,peer_base,rebalance exit,455,-0.004901974225462183,8.553846153846154
+C8 Blend plus trailing stop,peer_base,trailing stop,17,0.046476414149895826,9.411764705882353
+C8 Blend plus trailing stop,zero,BTC gate exit,638,0.02008734433625137,4.572100313479623
+C8 Blend plus trailing stop,zero,eligibility exit,20,0.0692770990568218,5.5
+C8 Blend plus trailing stop,zero,rebalance exit,455,-0.004901974225462183,8.553846153846154
+C8 Blend plus trailing stop,zero,trailing stop,17,0.046476414149895826,9.411764705882353
+C9 Blend full risk rules,peer_base,BTC gate exit,586,0.019698225034720573,4.511945392491468
+C9 Blend full risk rules,peer_base,RSI exit,164,-0.08450794635917519,5.036585365853658
+C9 Blend full risk rules,peer_base,eligibility exit,16,0.09300517062960315,5.875
+C9 Blend full risk rules,peer_base,max age,1,0.1959129328516751,28.0
+C9 Blend full risk rules,peer_base,portfolio drawdown brake,17,0.07031844383277054,5.470588235294118
+C9 Blend full risk rules,peer_base,rebalance exit,254,0.008514158054121774,8.10236220472441
+C9 Blend full risk rules,peer_base,stop loss,10,-0.2124560362947067,4.2
+C9 Blend full risk rules,peer_base,take profit,26,0.3619519530082874,7.230769230769231
+C9 Blend full risk rules,peer_base,trailing stop,10,0.017759541574693827,8.9
+C9 Blend full risk rules,zero,BTC gate exit,588,0.018322749787390055,4.384353741496598
+C9 Blend full risk rules,zero,RSI exit,163,-0.08450065237628365,5.0920245398773005
+C9 Blend full risk rules,zero,eligibility exit,13,0.09861430871153054,6.3076923076923075
+C9 Blend full risk rules,zero,max age,1,0.1959129328516751,28.0
+C9 Blend full risk rules,zero,portfolio drawdown brake,12,-0.0057716732462149605,3.75
+C9 Blend full risk rules,zero,rebalance exit,250,0.014882788750933993,8.288
+C9 Blend full risk rules,zero,stop loss,12,-0.2523960966590394,4.0
+C9 Blend full risk rules,zero,take profit,27,0.3609899616543479,7.222222222222222
+C9 Blend full risk rules,zero,trailing stop,10,0.017759541574693827,8.9
+RF0 Weekly RF,peer_base,eligibility exit,22,0.457299756313305,40.13636363636363
+RF0 Weekly RF,peer_base,rebalance exit,322,0.01666846681273629,20.97826086956522
+RF0 Weekly RF,peer_base,terminal close,18,-0.011879348261855197,240.55555555555554
+RF0 Weekly RF,zero,eligibility exit,22,0.457299756313305,40.13636363636363
+RF0 Weekly RF,zero,rebalance exit,322,0.01666846681273629,20.97826086956522
+RF0 Weekly RF,zero,terminal close,18,-0.011879348261855197,240.55555555555554
+RF1 RF plus BTC gate,peer_base,BTC gate exit,412,0.013669467952622368,9.478155339805825
+RF1 RF plus BTC gate,peer_base,eligibility exit,9,0.07806925743417882,14.555555555555555
+RF1 RF plus BTC gate,peer_base,rebalance exit,96,0.03204637248383721,10.645833333333334
+RF1 RF plus BTC gate,zero,BTC gate exit,412,0.013669467952622368,9.478155339805825
+RF1 RF plus BTC gate,zero,eligibility exit,9,0.07806925743417882,14.555555555555555
+RF1 RF plus BTC gate,zero,rebalance exit,96,0.03204637248383721,10.645833333333334
+RF2 RF plus entry indicators,peer_base,BTC gate exit,171,0.02050246699800113,5.046783625730995
+RF2 RF plus entry indicators,peer_base,eligibility exit,5,0.061749604565606894,8.2
+RF2 RF plus entry indicators,peer_base,rebalance exit,111,-0.0009750415635693692,8.45045045045045
+RF2 RF plus entry indicators,zero,BTC gate exit,171,0.02050246699800113,5.046783625730995
+RF2 RF plus entry indicators,zero,eligibility exit,5,0.061749604565606894,8.2
+RF2 RF plus entry indicators,zero,rebalance exit,111,-0.0009750415635693692,8.45045045045045
+RF3 RF full risk rules,peer_base,BTC gate exit,140,0.013215355202611278,4.1571428571428575
+RF3 RF full risk rules,peer_base,RSI exit,56,-0.07116885516462147,5.142857142857143
+RF3 RF full risk rules,peer_base,eligibility exit,3,0.07306929574972272,6.333333333333333
+RF3 RF full risk rules,peer_base,max age,1,0.05978256016010919,28.0
+RF3 RF full risk rules,peer_base,rebalance exit,61,0.020184836344045987,8.37704918032787
+RF3 RF full risk rules,peer_base,stop loss,6,-0.11244478404519592,4.666666666666667
+RF3 RF full risk rules,peer_base,take profit,11,0.33789051644817364,8.181818181818182
+RF3 RF full risk rules,peer_base,trailing stop,3,0.0037958545746329397,8.333333333333334
+RF3 RF full risk rules,zero,BTC gate exit,140,0.013215355202611278,4.1571428571428575
+RF3 RF full risk rules,zero,RSI exit,56,-0.07116885516462147,5.142857142857143
+RF3 RF full risk rules,zero,eligibility exit,3,0.07306929574972272,6.333333333333333
+RF3 RF full risk rules,zero,max age,1,0.05978256016010919,28.0
+RF3 RF full risk rules,zero,rebalance exit,61,0.020184836344045987,8.37704918032787
+RF3 RF full risk rules,zero,stop loss,6,-0.11244478404519592,4.666666666666667
+RF3 RF full risk rules,zero,take profit,11,0.33789051644817364,8.181818181818182
+RF3 RF full risk rules,zero,trailing stop,3,0.0037958545746329397,8.333333333333334

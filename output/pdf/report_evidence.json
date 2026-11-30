@@ -11,9 +11,9 @@
   "retrospective": true,
   "removed_experiments": "Non-monthly universe refresh branches removed at user request. Raw source quotes/cap snapshots retained for provenance.",
   "correction_scope": "Rule 2976; model 336; cohort 64; static 32; primary weekly models 7; target IC 84. Reduced retrospective scope is not a newly untouched test.",
-  "overview_pages": 12,
+  "overview_pages": 15,
   "appendix_pages": 37,
-  "complete_report_pages": 49,
+  "complete_report_pages": 52,
   "checks": {
     "both_notebooks_fresh_kernel_executed": true,
     "all_result_universes_monthly": true,
@@ -23,9 +23,9 @@
     "no_removed_refresh_labels_in_report": true
   },
   "sha256": {
-    "02_CMC_Momentum_Research.ipynb": "324a76a5af8889d25a644d69453e87d31468772d4f6d3d8db1e20cbbcb8133f4",
+    "02_CMC_Momentum_Research.ipynb": "da5dcf5033c457fceb5611adb65f46e0efa6a735aabed5e737360236bd2328f5",
     "01_CMC_Data_Pipeline.ipynb": "c98bca8f70a4aea4733066e1e807398efd1c01d70ee0871f116e07db1ffe616e",
-    "Crypto_Momentum_Research_Summary.pdf": "f1ccfb4784d6e026ba85decfb2414b034bfa0657cba86d37f0397ec16e43edb9"
+    "Crypto_Momentum_Research_Summary.pdf": "427439ace7d7fefbb877ab4bc74c9d9e7726e281c9b64fa5d8af7667b2736e2d"
   },
   "layout_revision": {
     "previous_pages": 91,
@@ -43,11 +43,19 @@
     "visual_review": "Page contact sheets and full-size representative paired tables, regression/importance summaries and final pages inspected. No overfull warnings."
   },
   "section_numbering": {
-    "overview": "1\u201310, model subsections 7.1\u20137.7",
+    "overview": "1-15; added trading extension 11-15",
     "appendix": "A.1\u2013A.24, B.1\u2013B.7, C.1\u2013C.3, D.1\u2013D.7, E.1\u2013E.7, F.1",
     "numerical_cells_preserved": true,
     "all_pages_rendered": true,
     "visual_review": "All pages inspected through contact sheets; no overfull warnings."
   },
-  "repository_layout": "Notebooks at repository root; no enclosing project folder."
+  "repository_layout": "Notebooks at repository root; no enclosing project folder.",
+  "trading_extension": {
+    "separate_executed_runner": true,
+    "error_outputs": 0,
+    "baseline_code_and_result_tables_unchanged": true,
+    "rendered_and_visually_checked_extension_pages": 3,
+    "extra_tests": "lagged brake/cooldown and four weighting caps passed",
+    "forward_status": "NOT_STARTED_AWAITING_NEW_UNSEEN_DATA"
+  }
 }

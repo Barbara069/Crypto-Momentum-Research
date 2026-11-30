@@ -1,0 +1,138 @@
+[
+  {
+    "name": "C0 Raw14D",
+    "signal": "Raw14D",
+    "weight": "EW",
+    "tail": 0.2
+  },
+  {
+    "name": "C1 RiskAdjusted14D",
+    "signal": "RiskAdjusted14D",
+    "weight": "EW",
+    "tail": 0.2
+  },
+  {
+    "name": "C2 Blend75_25",
+    "signal": "Blend75_25",
+    "weight": "EW",
+    "tail": 0.2,
+    "max_coin": 0.1
+  },
+  {
+    "name": "C3 Blend plus BTC gate",
+    "signal": "Blend75_25",
+    "weight": "EW",
+    "tail": 0.2,
+    "max_coin": 0.1,
+    "regime": true
+  },
+  {
+    "name": "C4 Blend plus entry indicators",
+    "signal": "Blend75_25",
+    "weight": "EW",
+    "tail": 0.2,
+    "max_coin": 0.1,
+    "regime": true,
+    "entry_indicator": true
+  },
+  {
+    "name": "C5 Blend plus time exit",
+    "signal": "Blend75_25",
+    "weight": "EW",
+    "tail": 0.2,
+    "max_coin": 0.1,
+    "regime": true,
+    "entry_indicator": true,
+    "time_exit": true
+  },
+  {
+    "name": "C6 Blend plus stop loss",
+    "signal": "Blend75_25",
+    "weight": "EW",
+    "tail": 0.2,
+    "max_coin": 0.1,
+    "regime": true,
+    "entry_indicator": true,
+    "stop": true
+  },
+  {
+    "name": "C7 Blend plus take profit",
+    "signal": "Blend75_25",
+    "weight": "EW",
+    "tail": 0.2,
+    "max_coin": 0.1,
+    "regime": true,
+    "entry_indicator": true,
+    "take_profit": true
+  },
+  {
+    "name": "C8 Blend plus trailing stop",
+    "signal": "Blend75_25",
+    "weight": "EW",
+    "tail": 0.2,
+    "max_coin": 0.1,
+    "regime": true,
+    "entry_indicator": true,
+    "trailing": true
+  },
+  {
+    "name": "C9 Blend full risk rules",
+    "signal": "Blend75_25",
+    "weight": "EW",
+    "tail": 0.2,
+    "max_coin": 0.1,
+    "regime": true,
+    "entry_indicator": true,
+    "stop": true,
+    "take_profit": true,
+    "trailing": true,
+    "time_exit": true,
+    "rsi_exit": true,
+    "brake": true
+  },
+  {
+    "name": "RF0 Weekly RF",
+    "signal": "ML Random Forest",
+    "weight": "EW",
+    "tail": 0.1
+  },
+  {
+    "name": "RF1 RF plus BTC gate",
+    "signal": "ML Random Forest",
+    "weight": "EW",
+    "tail": 0.1,
+    "max_coin": 0.1,
+    "regime": true
+  },
+  {
+    "name": "RF2 RF plus entry indicators",
+    "signal": "ML Random Forest",
+    "weight": "EW",
+    "tail": 0.1,
+    "max_coin": 0.1,
+    "regime": true,
+    "entry_indicator": true
+  },
+  {
+    "name": "RF3 RF full risk rules",
+    "signal": "ML Random Forest",
+    "weight": "EW",
+    "tail": 0.1,
+    "max_coin": 0.1,
+    "regime": true,
+    "entry_indicator": true,
+    "stop": true,
+    "take_profit": true,
+    "trailing": true,
+    "time_exit": true,
+    "rsi_exit": true,
+    "brake": true
+  },
+  {
+    "name": "B BTC trend votes",
+    "signal": "ML Random Forest",
+    "weight": "EW",
+    "tail": 0.1,
+    "btc_only": true
+  }
+]
