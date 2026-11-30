@@ -28,7 +28,11 @@
       "18. Research decision and unseen evaluation boundary",
       "19. Triple-barrier labels and a meta entry filter",
       "20. Probability quality and trading utility",
-      "21. Decision: retain the experiment, do not adopt the filter"
+      "21. Decision: retain the experiment, do not adopt the filter",
+      "22. Delayed profit-taking: requested rule and controls",
+      "23. Requested Wednesday rule versus matched baselines",
+      "24. Full sensitivity, not just the best historical cell",
+      "25. Decision and inference limits"
     ],
     "Full_JSK_Results_Appendix": [
       "A.1 CSM reversal / tail 10\\% / EW",

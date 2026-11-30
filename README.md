@@ -135,3 +135,16 @@ Chapter 20 trains an L2 logistic entry filter on expanding out-of-fold primary R
 - [All 32 portfolio paths](output/tables/Triple_Barrier_Portfolio_Comparison.csv)
 - [Long/short acceptance](output/tables/Triple_Barrier_Side_Acceptance.csv)
 - [Paired HAC comparisons](output/tables/Triple_Barrier_Paired_Differences.csv)
+
+## 8. Delayed profit-taking and sensitivity
+
+Chapter 21 tests the requested +3R/25% sale, +2R latched trailing activation and 2.5x volatility distance. The full declared grid has 27 settings plus four controls, two signals, two close weekdays and four fee scenarios: 496 complete paths. Initial stop and signal/risk budget stay fixed. Trailing stays active after first activation; previous chapters retain their original current-PnL semantics and outputs.
+
+Wednesday RF requested-rule gross CAGR is 30.20%, gross MDD -50.17%, assumed-fee CAGR 18.91%; no-exit baseline is 52.01%, -45.16%, 42.31%. Wednesday blend requested-rule assumed-fee CAGR is 10.37% versus baseline 13.82%. No Wednesday grid cell beats its baseline assumed-fee CAGR; only 2/27 Sunday RF cells do. None establishes a significant positive improvement after the 480-comparison correction. The requested rule is retained as an experiment, not adopted. The frozen prospective protocol is unchanged.
+
+![Requested and anchor exit rules](output/figures/Delayed_Profit_Anchor_Comparison.png)
+
+- [All 496 sensitivity paths](output/tables/Delayed_Profit_All_Sensitivity.csv)
+- [Sensitivity ranges and improvement counts](output/tables/Delayed_Profit_Sensitivity_Summary.csv)
+- [Anchor comparisons](output/tables/Delayed_Profit_Anchor_Comparison.csv)
+- [Requested partial exits](output/tables/Delayed_Profit_Requested_Partials.csv)

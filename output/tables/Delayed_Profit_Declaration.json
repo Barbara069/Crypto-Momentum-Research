@@ -1,0 +1,380 @@
+{
+  "purpose": "Exploratory sensitivity analysis, no new untouched test",
+  "settings": [
+    {
+      "setting_id": "P2_F25_A1.5_D2",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 2.0,
+      "partial_fraction": 0.25,
+      "activation_R": 1.5,
+      "trail_multiple": 2.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P2_F25_A1.5_D2.5",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 2.0,
+      "partial_fraction": 0.25,
+      "activation_R": 1.5,
+      "trail_multiple": 2.5,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P2_F25_A1.5_D3",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 2.0,
+      "partial_fraction": 0.25,
+      "activation_R": 1.5,
+      "trail_multiple": 3.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P2_F25_A2_D2",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 2.0,
+      "partial_fraction": 0.25,
+      "activation_R": 2.0,
+      "trail_multiple": 2.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P2_F25_A2_D2.5",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 2.0,
+      "partial_fraction": 0.25,
+      "activation_R": 2.0,
+      "trail_multiple": 2.5,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P2_F25_A2_D3",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 2.0,
+      "partial_fraction": 0.25,
+      "activation_R": 2.0,
+      "trail_multiple": 3.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P2_F25_A3_D2",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 2.0,
+      "partial_fraction": 0.25,
+      "activation_R": 3.0,
+      "trail_multiple": 2.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P2_F25_A3_D2.5",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 2.0,
+      "partial_fraction": 0.25,
+      "activation_R": 3.0,
+      "trail_multiple": 2.5,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P2_F25_A3_D3",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 2.0,
+      "partial_fraction": 0.25,
+      "activation_R": 3.0,
+      "trail_multiple": 3.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P3_F25_A1.5_D2",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 3.0,
+      "partial_fraction": 0.25,
+      "activation_R": 1.5,
+      "trail_multiple": 2.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P3_F25_A1.5_D2.5",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 3.0,
+      "partial_fraction": 0.25,
+      "activation_R": 1.5,
+      "trail_multiple": 2.5,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P3_F25_A1.5_D3",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 3.0,
+      "partial_fraction": 0.25,
+      "activation_R": 1.5,
+      "trail_multiple": 3.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P3_F25_A2_D2",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 3.0,
+      "partial_fraction": 0.25,
+      "activation_R": 2.0,
+      "trail_multiple": 2.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P3_F25_A2_D2.5",
+      "label": "Requested delayed 25%",
+      "mode": 4,
+      "partial_R": 3.0,
+      "partial_fraction": 0.25,
+      "activation_R": 2.0,
+      "trail_multiple": 2.5,
+      "tighten": false,
+      "requested": true
+    },
+    {
+      "setting_id": "P3_F25_A2_D3",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 3.0,
+      "partial_fraction": 0.25,
+      "activation_R": 2.0,
+      "trail_multiple": 3.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P3_F25_A3_D2",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 3.0,
+      "partial_fraction": 0.25,
+      "activation_R": 3.0,
+      "trail_multiple": 2.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P3_F25_A3_D2.5",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 3.0,
+      "partial_fraction": 0.25,
+      "activation_R": 3.0,
+      "trail_multiple": 2.5,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P3_F25_A3_D3",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 3.0,
+      "partial_fraction": 0.25,
+      "activation_R": 3.0,
+      "trail_multiple": 3.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P4_F25_A1.5_D2",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 4.0,
+      "partial_fraction": 0.25,
+      "activation_R": 1.5,
+      "trail_multiple": 2.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P4_F25_A1.5_D2.5",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 4.0,
+      "partial_fraction": 0.25,
+      "activation_R": 1.5,
+      "trail_multiple": 2.5,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P4_F25_A1.5_D3",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 4.0,
+      "partial_fraction": 0.25,
+      "activation_R": 1.5,
+      "trail_multiple": 3.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P4_F25_A2_D2",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 4.0,
+      "partial_fraction": 0.25,
+      "activation_R": 2.0,
+      "trail_multiple": 2.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P4_F25_A2_D2.5",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 4.0,
+      "partial_fraction": 0.25,
+      "activation_R": 2.0,
+      "trail_multiple": 2.5,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P4_F25_A2_D3",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 4.0,
+      "partial_fraction": 0.25,
+      "activation_R": 2.0,
+      "trail_multiple": 3.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P4_F25_A3_D2",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 4.0,
+      "partial_fraction": 0.25,
+      "activation_R": 3.0,
+      "trail_multiple": 2.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P4_F25_A3_D2.5",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 4.0,
+      "partial_fraction": 0.25,
+      "activation_R": 3.0,
+      "trail_multiple": 2.5,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "P4_F25_A3_D3",
+      "label": "Sensitivity grid",
+      "mode": 4,
+      "partial_R": 4.0,
+      "partial_fraction": 0.25,
+      "activation_R": 3.0,
+      "trail_multiple": 3.0,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "BASE",
+      "label": "No price exit",
+      "mode": 0,
+      "partial_R": 3.0,
+      "partial_fraction": 0.25,
+      "activation_R": 2.0,
+      "trail_multiple": 2.5,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "EARLY50",
+      "label": "Early 50% + tightening",
+      "mode": 4,
+      "partial_R": 2.0,
+      "partial_fraction": 0.5,
+      "activation_R": 1.5,
+      "trail_multiple": 2.0,
+      "tighten": true,
+      "requested": false
+    },
+    {
+      "setting_id": "NO_PARTIAL",
+      "label": "Trailing only, no partial target",
+      "mode": 2,
+      "partial_R": 3.0,
+      "partial_fraction": 0.0,
+      "activation_R": 2.0,
+      "trail_multiple": 2.5,
+      "tighten": false,
+      "requested": false
+    },
+    {
+      "setting_id": "MATCHED50",
+      "label": "Delayed target, sell 50%",
+      "mode": 4,
+      "partial_R": 3.0,
+      "partial_fraction": 0.5,
+      "activation_R": 2.0,
+      "trail_multiple": 2.5,
+      "tighten": false,
+      "requested": false
+    }
+  ],
+  "paths": 496,
+  "universe": "monthly",
+  "signals": [
+    "RF EW",
+    "Blend EW + BTC gate"
+  ],
+  "close_weekdays": [
+    "Sunday",
+    "Wednesday"
+  ],
+  "costs": {
+    "zero": [
+      0.0,
+      0.0
+    ],
+    "low": [
+      0.0005,
+      0.0015
+    ],
+    "peer_base": [
+      0.001,
+      0.003
+    ],
+    "stress": [
+      0.0025,
+      0.0075
+    ]
+  },
+  "initial_stop": "unchanged 2R, R fixed at entry",
+  "trailing_activation": "latched: once best favorable close return reaches threshold, remains active",
+  "partial_policy": "one reduction per position episode; future scheduled same-side targets retain 1-fraction until full exit",
+  "execution": "previous known close -> following reference close; gap allowed",
+  "frozen_forward_protocol": "UNCHANGED",
+  "selection": "all settings retained, no new winner promoted"
+}
