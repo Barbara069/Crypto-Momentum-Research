@@ -11,9 +11,9 @@
   "retrospective": true,
   "removed_experiments": "Non-monthly universe refresh branches removed at user request. Raw source quotes/cap snapshots retained for provenance.",
   "correction_scope": "Rule 2976; model 336; cohort 64; static 32; primary weekly models 7; target IC 84. Reduced retrospective scope is not a newly untouched test.",
-  "overview_pages": 17,
+  "overview_pages": 19,
   "appendix_pages": 37,
-  "complete_report_pages": 54,
+  "complete_report_pages": 56,
   "checks": {
     "both_notebooks_fresh_kernel_executed": true,
     "all_result_universes_monthly": true,
@@ -23,9 +23,9 @@
     "no_removed_refresh_labels_in_report": true
   },
   "sha256": {
-    "02_CMC_Momentum_Research.ipynb": "bd3e47ab5c13dd8e6b95cf75554b280408c16ee7ba2722c796a85d79db73fd64",
+    "02_CMC_Momentum_Research.ipynb": "333a26631ed179a3201b242b60ceca646ecea5f5aead3516827a41f27e45cbab",
     "01_CMC_Data_Pipeline.ipynb": "c98bca8f70a4aea4733066e1e807398efd1c01d70ee0871f116e07db1ffe616e",
-    "Crypto_Momentum_Research_Summary.pdf": "db682467fd5b8d5c6fde3981329237c7a2772e708b41ab5aa3cae881a04a9587"
+    "Crypto_Momentum_Research_Summary.pdf": "bd4496fb7e7fea8fa37415acf53a41556ac3320daa12a6cbfdcd4344fdfb6396"
   },
   "layout_revision": {
     "previous_pages": 91,
@@ -43,7 +43,7 @@
     "visual_review": "Page contact sheets and full-size representative paired tables, regression/importance summaries and final pages inspected. No overfull warnings."
   },
   "section_numbering": {
-    "overview": "1-18; dynamic-exit extension 16-18",
+    "overview": "1-21",
     "appendix": "A.1\u2013A.24, B.1\u2013B.7, C.1\u2013C.3, D.1\u2013D.7, E.1\u2013E.7, F.1",
     "numerical_cells_preserved": true,
     "all_pages_rendered": true,
@@ -65,5 +65,13 @@
     "synthetic_accounting_tests": "PASS",
     "prospective_protocol_unchanged": true,
     "all_new_pages_rendered_and_reviewed": true
+  },
+  "triple_barrier_extension": {
+    "portfolio_paths": 32,
+    "OOF_events": 6246,
+    "fresh_kernel_runner": true,
+    "accounting_checks": "label gaps/timeout/missing and netted rollover/fees/cash passed",
+    "prospective_protocol_unchanged": true,
+    "new_pages_rendered_and_visually_checked": 2
   }
 }

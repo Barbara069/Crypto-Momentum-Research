@@ -121,3 +121,17 @@ For Wednesday RF/EW, dynamic trailing changes gross CAGR from 52.01% to 43.14%, 
 - [Matched baseline differences](output/tables/Dynamic_Exit_Matched_Deltas.csv)
 - [Stop-price audit](output/tables/Dynamic_Exit_Stop_Audit.csv)
 - [Partial exit events](output/tables/Dynamic_Partial_Exit_Events.csv)
+
+## 7. Triple-barrier meta-label experiment
+
+Chapter 20 trains an L2 logistic entry filter on expanding out-of-fold primary RF predictions, with train-only transforms and a fixed 0.50 probability cutoff. Labels use +3R / -2R / 7 days, previous-close triggers and following-close exits. Both comparison arms have the same barriers; rejected trades stay cash. Same-close rollovers are netted before trading costs.
+
+**Do not adopt this version:** Wednesday test assumed-fee CAGR falls from 29.43% to 17.04%; Sunday falls from 35.17% to 26.07%. Test AUC is 0.56-0.58, but validation AUC is only 0.51-0.52. The filter accepts about 99% of shorts and only 31-32% of longs, creating about -30% average net exposure; reduced gross exposure does not reduce portfolio volatility here. This is a failed/limited entry-filter experiment, not a replacement for the baseline. The frozen forward protocol is unchanged.
+
+![Matched triple-barrier filter comparison](output/figures/Triple_Barrier_Filter_Comparison.png)
+
+- [OOF leakage audit](output/tables/Triple_Barrier_OOF_Audit.csv)
+- [Probability metrics and event IC](output/tables/Triple_Barrier_Prediction_Metrics.csv)
+- [All 32 portfolio paths](output/tables/Triple_Barrier_Portfolio_Comparison.csv)
+- [Long/short acceptance](output/tables/Triple_Barrier_Side_Acceptance.csv)
+- [Paired HAC comparisons](output/tables/Triple_Barrier_Paired_Differences.csv)

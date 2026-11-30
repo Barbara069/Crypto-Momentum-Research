@@ -1,0 +1,13 @@
+{
+  "stop_R": 2.0,
+  "target_R": 3.0,
+  "max_days": 7,
+  "probability_cutoff": 0.5,
+  "meta_model": "L2 logistic C=1; train-only median imputer/scaler",
+  "OOF": "Expanding annual folds 2019-2022; labels mature strictly before each fold; last fold ends TRAIN_END",
+  "cost_label": "10/30bps entry and actual exit notional, by lagged cap rank",
+  "scope": "exploratory; existing prospective freeze unchanged",
+  "portfolio": "weekly nonoverlapping cohorts, 50% per leg before filter, no reallocation of rejected trades; exit cash until next cohort",
+  "close_only": "trigger at previous known close, following close execution; 7-day vertical boundary",
+  "final_week": "do not initiate a cohort with a horizon beyond stage boundary; report ending cash days"
+}
