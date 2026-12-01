@@ -11,9 +11,9 @@
   "retrospective": true,
   "removed_experiments": "Non-monthly universe refresh branches removed at user request. Raw source quotes/cap snapshots retained for provenance.",
   "correction_scope": "Rule 2976; model 336; cohort 64; static 32; primary weekly models 7; target IC 84. Reduced retrospective scope is not a newly untouched test.",
-  "overview_pages": 21,
+  "overview_pages": 24,
   "appendix_pages": 37,
-  "complete_report_pages": 58,
+  "complete_report_pages": 61,
   "checks": {
     "both_notebooks_fresh_kernel_executed": true,
     "all_result_universes_monthly": true,
@@ -23,9 +23,9 @@
     "no_removed_refresh_labels_in_report": true
   },
   "sha256": {
-    "02_CMC_Momentum_Research.ipynb": "db6bf2310c1d97c21e57e51c52a2c5be57f161d552094d4cdc78932a1cbc372a",
+    "02_CMC_Momentum_Research.ipynb": "5975e9b4158d7fb20e67181f742e7ab4c23901279057c96c849357cd21c11978",
     "01_CMC_Data_Pipeline.ipynb": "c98bca8f70a4aea4733066e1e807398efd1c01d70ee0871f116e07db1ffe616e",
-    "Crypto_Momentum_Research_Summary.pdf": "b358cfe84e688b1dfc3019e0e6e0d1343f6cf7aa41251708b99100e9f26fcc63"
+    "Crypto_Momentum_Research_Summary.pdf": "cf9ec83ef0e4f4669e3dcdad7d284cf8b8fa47068d64f0eacaa1fc20860e325a"
   },
   "layout_revision": {
     "previous_pages": 91,
@@ -43,7 +43,7 @@
     "visual_review": "Page contact sheets and full-size representative paired tables, regression/importance summaries and final pages inspected. No overfull warnings."
   },
   "section_numbering": {
-    "overview": "1-25",
+    "overview": "1-29",
     "appendix": "A.1\u2013A.24, B.1\u2013B.7, C.1\u2013C.3, D.1\u2013D.7, E.1\u2013E.7, F.1",
     "numerical_cells_preserved": true,
     "all_pages_rendered": true,
@@ -83,5 +83,16 @@
     "activation_semantics": "latched after best favorable close passes threshold",
     "forward_protocol_unchanged": true,
     "new_pages_rendered_and_visually_checked": 2
+  },
+  "weekday_exit_extension": {
+    "paths": 1512,
+    "settings": 108,
+    "weekdays": 7,
+    "cost_scenarios": 1,
+    "all_complete": true,
+    "fresh_kernel_runner": true,
+    "calendar_anchor_comparisons": 132,
+    "forward_protocol_unchanged": true,
+    "new_pages_rendered_and_visually_checked": 3
   }
 }

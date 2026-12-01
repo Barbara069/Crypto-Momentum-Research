@@ -32,7 +32,11 @@
       "22. Delayed profit-taking: requested rule and controls",
       "23. Requested Wednesday rule versus matched baselines",
       "24. Full sensitivity, not just the best historical cell",
-      "25. Decision and inference limits"
+      "25. Decision and inference limits",
+      "26. Fixed costs, broader exit rules, all seven weekdays",
+      "27. Which weekday is actually highest?",
+      "28. Exit sensitivity: compare matched strategies",
+      "29. Inference and research decision"
     ],
     "Full_JSK_Results_Appendix": [
       "A.1 CSM reversal / tail 10\\% / EW",

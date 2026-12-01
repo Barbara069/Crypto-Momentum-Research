@@ -1,6 +1,6 @@
 # Crypto Momentum Research
 
-**BTC buy-and-hold is the benchmark.** This repository contains the latest monthly-refresh-only notebooks, saved results and numbered PDF reports.
+**BTC buy-and-hold is the benchmark.** Latest extension: fixed costs, 108 exit settings across all seven weekly close weekdays (Notebook Chapter 22). This repository contains the latest monthly-refresh-only notebooks, saved results and numbered PDF reports.
 
 ## 1. Short report
 
@@ -148,3 +148,24 @@ Wednesday RF requested-rule gross CAGR is 30.20%, gross MDD -50.17%, assumed-fee
 - [Sensitivity ranges and improvement counts](output/tables/Delayed_Profit_Sensitivity_Summary.csv)
 - [Anchor comparisons](output/tables/Delayed_Profit_Anchor_Comparison.csv)
 - [Requested partial exits](output/tables/Delayed_Profit_Requested_Partials.csv)
+
+## 9. Fixed-cost exit and weekday sensitivity
+
+No new cost sensitivity: one 10/30bps one-way schedule. Chapter 22 runs 108 stop/target/trailing/entry-price protection/MA/MACD/time-exit settings x two signals x seven close weekdays = 1,512 complete paths. All output returns include the single assumed fee schedule; cumulative returns have an explicit after-fee alias.
+
+RF baseline CAGR by close day: Monday 32.9%, Tuesday 40.6%, Wednesday 42.3%, Thursday 10.0%, Friday 14.9%, Saturday 40.3%, Sunday 30.0%. Wednesday has the highest RF baseline CAGR but worse drawdown than Tuesday/Saturday. The requested delayed25 RF exit instead peaks on Sunday; Blend+BTC gate baseline peaks on Saturday. No positive Wednesday advantage survives the 132-comparison correction across the predeclared anchors.
+
+Saturday RF entry-price protection trades 40.34% CAGR / -38.50% MDD for 38.10% / -29.74%, with higher turnover. It is an exploratory risk trade-off, not a replacement winner. The frozen forward protocol is unchanged.
+
+- [All seven-day baseline results](output/tables/Weekday_Exit_Baseline_All_Days.csv)
+- [All 1,512 paths](output/tables/Weekday_Exit_All_Strategies.csv)
+- [Anchor comparisons](output/tables/Weekday_Exit_Anchor_Comparison.csv)
+- [Sensitivity by day](output/tables/Weekday_Exit_Sensitivity_By_Day.csv)
+- [Strategy-family summaries](output/tables/Weekday_Exit_Family_Summary.csv)
+- [Paired weekday inference](output/tables/Weekday_Exit_Calendar_Paired_Checks.csv)
+- RF full catalog: [1](output/figures/Weekday_Exit_Full_RF_1.png), [2](output/figures/Weekday_Exit_Full_RF_2.png), [3](output/figures/Weekday_Exit_Full_RF_3.png)
+- Blend full catalog: [1](output/figures/Weekday_Exit_Full_Blend_1.png), [2](output/figures/Weekday_Exit_Full_Blend_2.png), [3](output/figures/Weekday_Exit_Full_Blend_3.png)
+
+![RF all-weekday anchor comparison](output/figures/Weekday_Exit_Anchors_RF.png)
+
+Sunday RF stop-only is a second retrospective candidate: 37.96% CAGR / -28.00% MDD versus same-day baseline 30.02% / -36.54%, with higher turnover. This was found during the 108-rule search, not validated as a replacement.
