@@ -1,0 +1,10 @@
+original,window,frozen_list_return,remove_RLUSD_U_diagnostic_return,diagnostic_only
+RF historical / Sunday,Since previous cutoff,0.0233774187710136,0.0153075392450463,True
+RF historical / Sunday,Last 7 completed days,0.0128028635396655,0.011380269107708,True
+RF historical / Sunday,December to date,0.0084708036750058,0.006787143498534,True
+RF historical / Sunday,Dec 3-4 decline,-0.0008181375333518,-0.0066077068689915,True
+RF historical / Wednesday,Since previous cutoff,0.0003691472677287,-0.0010053510934886,True
+RF historical / Wednesday,Last 7 completed days,0.014666879040339,0.0178910753084189,True
+RF historical / Wednesday,December to date,0.0219716764245996,0.0221809025087311,True
+RF historical / Wednesday,Dec 3-4 decline,0.0096180073509333,0.0100509148215455,True
+RF frozen prospective / Wednesday cold-start,Dec 3-4 decline,0.0055732385942359,0.0055732385942359,True

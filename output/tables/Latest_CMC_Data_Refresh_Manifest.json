@@ -1,0 +1,45 @@
+{
+  "retrieved_utc": "2026-12-05T21:56:04.389059+00:00",
+  "last_completed_candle_date": "2026-12-04 00:00:00+00:00",
+  "last_available_price_UTC": "2026-12-05 00:00:00+00:00",
+  "base_contract_unchanged": true,
+  "base_contract_sha256": "aee2424efb064f938a4a2e6a5309139ae02baf41d8403d197fed118c6a0422e2",
+  "files": {
+    "weekly_caps_extended.parquet": {
+      "sha256": "1132c916f576890c546e1224e7c7e0bc37fa16c0ff42c8bc4107d25137dd0bda",
+      "bytes": 1929570
+    },
+    "daily_prices_extended.parquet": {
+      "sha256": "e2c84d9530ca8ccf03547b0b1aaf0c66ad964bf332823766802711ca4f96ef55",
+      "bytes": 28777849
+    },
+    "daily_prices_delta.parquet": {
+      "sha256": "39594d23d0d7c7fdc303b95875253fff7b7c0afd6ddc4414893b353c61210c1e",
+      "bytes": 58193
+    },
+    "weekly_caps_delta.parquet": {
+      "sha256": "f15a7535075da7a43286374e8347c1bac78b4630f5421e92c1eea4de4b2f2a69",
+      "bytes": 33504
+    }
+  },
+  "requested_price_ids": 95,
+  "returned_price_ids": 95,
+  "new_ids": [
+    38482
+  ],
+  "new_quote_rows": 2410,
+  "unresolved_request_errors": 0,
+  "daily_price_max": "2026-12-04 00:00:00+00:00",
+  "cap_snapshots": [
+    "2026-11-15 00:00:00+00:00",
+    "2026-11-22 00:00:00+00:00",
+    "2026-11-29 00:00:00+00:00"
+  ],
+  "overlap_max_abs_price_revision": 0.0,
+  "vintage": "Retrieved now, not a pre-crash quote vintage",
+  "gates_not_fixed": [
+    "full historical universe",
+    "borrow",
+    "executable exchange fills"
+  ]
+}

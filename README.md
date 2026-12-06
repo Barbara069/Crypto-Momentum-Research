@@ -1,5 +1,7 @@
 # Crypto Momentum Research
 
+> **Latest data update — December5,2026:** completed CMC candles through December4. Frozen-model replay, not pre-logged paper/live performance. The taxonomy audit found RLUSD/U missing from the old stablecoin list; original-rule and repaired-universe diagnostic results are reported separately. See Research Chapter23 and Data Section6.
+
 **BTC buy-and-hold is the benchmark.** Latest extension: fixed costs, 108 exit settings across all seven weekly close weekdays (Notebook Chapter 22). This repository contains the latest monthly-refresh-only notebooks, saved results and numbered PDF reports.
 
 ## 1. Short report
@@ -169,3 +171,24 @@ Saturday RF entry-price protection trades 40.34% CAGR / -38.50% MDD for 38.10% /
 ![RF all-weekday anchor comparison](output/figures/Weekday_Exit_Anchors_RF.png)
 
 Sunday RF stop-only is a second retrospective candidate: 37.96% CAGR / -28.00% MDD versus same-day baseline 30.02% / -36.54%, with higher turnover. This was found during the 108-rule search, not validated as a replacement.
+
+## 10. Latest Bitcoin decline: December5 data refresh
+
+BTC fell 22.95% over December3-4 on CMC closes (-23.81% from November30 close through December4). No incomplete December5 candle is used. Nineteen fixed-rule paths were replayed, including three separately labeled taxonomy diagnostics; no new model fit or parameter search.
+
+- Historical RF Wednesday: +0.96% over December3-4; historical Sunday: -0.08%.
+- November30-frozen RF Wednesday cold-start: +0.56%, with longs -7.46pp, shorts +8.21pp and assumed costs -0.19pp.
+- BTC-gated full-risk and Blend versions stayed cash; the lagged gate has been off since October21. The new Sunday primary was waiting for its next calendar date, not successfully timing the crash.
+- No pre-decline prediction log was found in this project. These are retrospective fixed-model reference-price replays, not live performance. Borrow, funding and executable prices remain unverified.
+- **Taxonomy audit failure:** frozen exclusions miss CMC-tagged RLUSD/U. Removing them diagnostically gives historical RF Wednesday +1.01%, Sunday -0.66%; the November30-frozen Wednesday replay remains +0.56%. This is not a retroactive model upgrade.
+- Daily-close stops can overshoot badly: the Sunday BTC stop exited at -30.54% position return after a gap through its reference threshold.
+
+![Latest decline replay](output/figures/Latest_CMC_Decline_Performance.png)
+
+- [Window comparison](output/tables/Latest_CMC_Decline_Window_Comparison.csv)
+- [Long/short daily attribution](output/tables/Latest_CMC_Strategy_Daily_Ledger.csv)
+- [Current replay holdings](output/tables/Latest_CMC_Current_Holdings.csv)
+- [Taxonomy gaps](output/tables/Latest_CMC_Taxonomy_Gaps.csv)
+- [Separate taxonomy diagnostic](output/tables/Latest_CMC_Taxonomy_Repair_Comparison.csv)
+- [Data refresh manifest](output/tables/Latest_CMC_Data_Refresh_Manifest.json)
+- [Audit and limitations](output/tables/Latest_CMC_Decline_Audit.json)

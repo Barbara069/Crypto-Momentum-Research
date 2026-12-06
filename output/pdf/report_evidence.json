@@ -11,9 +11,9 @@
   "retrospective": true,
   "removed_experiments": "Non-monthly universe refresh branches removed at user request. Raw source quotes/cap snapshots retained for provenance.",
   "correction_scope": "Rule 2976; model 336; cohort 64; static 32; primary weekly models 7; target IC 84. Reduced retrospective scope is not a newly untouched test.",
-  "overview_pages": 24,
+  "overview_pages": 27,
   "appendix_pages": 37,
-  "complete_report_pages": 61,
+  "complete_report_pages": 64,
   "checks": {
     "both_notebooks_fresh_kernel_executed": true,
     "all_result_universes_monthly": true,
@@ -23,9 +23,9 @@
     "no_removed_refresh_labels_in_report": true
   },
   "sha256": {
-    "02_CMC_Momentum_Research.ipynb": "5975e9b4158d7fb20e67181f742e7ab4c23901279057c96c849357cd21c11978",
-    "01_CMC_Data_Pipeline.ipynb": "c98bca8f70a4aea4733066e1e807398efd1c01d70ee0871f116e07db1ffe616e",
-    "Crypto_Momentum_Research_Summary.pdf": "cf9ec83ef0e4f4669e3dcdad7d284cf8b8fa47068d64f0eacaa1fc20860e325a"
+    "02_CMC_Momentum_Research.ipynb": "972d63a442d3f46a1b8baf19038d4e4d105b6e56243972fc83b1be4223888d25",
+    "01_CMC_Data_Pipeline.ipynb": "e094935c0c1f973319249e590ec242c5cb9bdae8135ca21ad496cd8ba260a651",
+    "Crypto_Momentum_Research_Summary.pdf": "75ad56cbcbbaeab04744af1152a6a53e5801198cb15fccd460a00d16ecbb4fb3"
   },
   "layout_revision": {
     "previous_pages": 91,
@@ -43,7 +43,7 @@
     "visual_review": "Page contact sheets and full-size representative paired tables, regression/importance summaries and final pages inspected. No overfull warnings."
   },
   "section_numbering": {
-    "overview": "1-29",
+    "overview": "1-34",
     "appendix": "A.1\u2013A.24, B.1\u2013B.7, C.1\u2013C.3, D.1\u2013D.7, E.1\u2013E.7, F.1",
     "numerical_cells_preserved": true,
     "all_pages_rendered": true,
@@ -94,5 +94,40 @@
     "calendar_anchor_comparisons": 132,
     "forward_protocol_unchanged": true,
     "new_pages_rendered_and_visually_checked": 3
+  },
+  "latest_decline_update": {
+    "latest_completed_candle": "2026-12-04 00:00:00+00:00",
+    "latest_mark_UTC": "2026-12-05 00:00:00+00:00",
+    "requested_quote_ids": 95,
+    "returned_quote_ids": 95,
+    "unresolved_download_errors": 0,
+    "overlap_max_price_revision": 0.0,
+    "feature_parity_pass": true,
+    "frozen_model_sha256_verified": "d40d791cc3ccaf12210eced971f5c121d083ee8206324fe7ae3f9a750f595a97",
+    "no_new_fit_calls": true,
+    "replayed_strategies": 19,
+    "complete_paths": 19,
+    "new_params_selected": false,
+    "taxonomy_exclusion_gap_ids": [
+      34387,
+      39120
+    ],
+    "taxonomy_exclusion_complete": false,
+    "taxonomy_diagnostic_not_a_frozen_upgrade": true,
+    "predecline_prediction_log_found": false,
+    "forward_protocol_modified": false,
+    "status": "REPLAY_ONLY_NO_LIVE_OR_PRELOGGED_PAPER_PERFORMANCE",
+    "endpoint_accounting": "actual last-close rule executions; no forced liquidation, no next-day quote",
+    "notes": [
+      "Prior frozen 5/2/2 data untouched",
+      "Prospective cold-start begins Dec3; Sunday has no scheduled entry before latest mark",
+      "No short borrow, funding, executable-fill validation",
+      "All new quotes retrieved after the decline; no as-reported numeric vintage proof"
+    ],
+    "data_refresh_manifest_sha256": "8ea990218d2202c4dfa556ab485b7ab8250ec2ad853f19b1c0ec68285cd01df2",
+    "new_pages_rendered_and_visually_checked": 3,
+    "new_sections_fresh_kernel_executed": true,
+    "entire_frozen_history_rerun": false,
+    "frozen_history_handling": "Original data fingerprints and report pages preserved; only dated extension sections executed anew."
   }
 }

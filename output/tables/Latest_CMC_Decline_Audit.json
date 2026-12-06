@@ -1,0 +1,30 @@
+{
+  "latest_completed_candle": "2026-12-04 00:00:00+00:00",
+  "latest_mark_UTC": "2026-12-05 00:00:00+00:00",
+  "requested_quote_ids": 95,
+  "returned_quote_ids": 95,
+  "unresolved_download_errors": 0,
+  "overlap_max_price_revision": 0.0,
+  "feature_parity_pass": true,
+  "frozen_model_sha256_verified": "d40d791cc3ccaf12210eced971f5c121d083ee8206324fe7ae3f9a750f595a97",
+  "no_new_fit_calls": true,
+  "replayed_strategies": 19,
+  "complete_paths": 19,
+  "new_params_selected": false,
+  "taxonomy_exclusion_gap_ids": [
+    34387,
+    39120
+  ],
+  "taxonomy_exclusion_complete": false,
+  "taxonomy_diagnostic_not_a_frozen_upgrade": true,
+  "predecline_prediction_log_found": false,
+  "forward_protocol_modified": false,
+  "status": "REPLAY_ONLY_NO_LIVE_OR_PRELOGGED_PAPER_PERFORMANCE",
+  "endpoint_accounting": "actual last-close rule executions; no forced liquidation, no next-day quote",
+  "notes": [
+    "Prior frozen 5/2/2 data untouched",
+    "Prospective cold-start begins Dec3; Sunday has no scheduled entry before latest mark",
+    "No short borrow, funding, executable-fill validation",
+    "All new quotes retrieved after the decline; no as-reported numeric vintage proof"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "asof_UTC": "2026-12-05T21:51:16.106782+00:00",
+  "last_completed_candle": "2026-12-04 00:00:00+00:00",
+  "latest_mark": "2026-12-05 00:00:00+00:00",
+  "warmup_replay_start": "2026-11-13 00:00:00+00:00",
+  "cases": [
+    {
+      "name": "RF historical / Monday",
+      "model": "historical_train2022",
+      "day": 0
+    },
+    {
+      "name": "RF historical / Tuesday",
+      "model": "historical_train2022",
+      "day": 1
+    },
+    {
+      "name": "RF historical / Wednesday",
+      "model": "historical_train2022",
+      "day": 2
+    },
+    {
+      "name": "RF historical / Thursday",
+      "model": "historical_train2022",
+      "day": 3
+    },
+    {
+      "name": "RF historical / Friday",
+      "model": "historical_train2022",
+      "day": 4
+    },
+    {
+      "name": "RF historical / Saturday",
+      "model": "historical_train2022",
+      "day": 5
+    },
+    {
+      "name": "RF historical / Sunday",
+      "model": "historical_train2022",
+      "day": 6
+    },
+    {
+      "name": "RF historical / Wednesday full risk",
+      "model": "historical_train2022",
+      "day": 2,
+      "regime": true,
+      "entry_indicator": true,
+      "stop": true,
+      "take_profit": true,
+      "trailing": true,
+      "time_exit": true,
+      "rsi_exit": true,
+      "brake": true
+    },
+    {
+      "name": "RF historical / Sunday stop-only",
+      "model": "historical_train2022",
+      "day": 6,
+      "mode": 2,
+      "use_trailing": false
+    },
+    {
+      "name": "RF historical / Saturday entry-price protection",
+      "model": "historical_train2022",
+      "day": 5,
+      "mode": 2,
+      "use_trailing": false,
+      "breakeven_R": 1.0
+    },
+    {
+      "name": "RF historical / Wednesday delayed25",
+      "model": "historical_train2022",
+      "day": 2,
+      "mode": 4,
+      "partial_R": 3.0,
+      "partial_fraction": 0.25,
+      "activation_R": 2.0,
+      "trail_multiple": 2.5
+    },
+    {
+      "name": "Blend / Wednesday BTC gate",
+      "model": "blend",
+      "day": 2,
+      "regime": true,
+      "tail": 0.2
+    },
+    {
+      "name": "Blend / Saturday BTC gate",
+      "model": "blend",
+      "day": 5,
+      "regime": true,
+      "tail": 0.2
+    },
+    {
+      "name": "RF frozen prospective / Sunday cold-start",
+      "model": "prospective_frozen20261130",
+      "day": 6,
+      "begin": "2026-12-03 00:00:00+00:00"
+    },
+    {
+      "name": "RF frozen prospective / Wednesday cold-start",
+      "model": "prospective_frozen20261130",
+      "day": 2,
+      "begin": "2026-12-03 00:00:00+00:00"
+    },
+    {
+      "name": "RF frozen prospective / Wednesday full-risk cold-start",
+      "model": "prospective_frozen20261130",
+      "day": 2,
+      "begin": "2026-12-03 00:00:00+00:00",
+      "regime": true,
+      "entry_indicator": true,
+      "stop": true,
+      "take_profit": true,
+      "trailing": true,
+      "time_exit": true,
+      "rsi_exit": true,
+      "brake": true
+    },
+    {
+      "name": "Taxonomy diagnostic / RF historical Sunday",
+      "model": "historical_train2022",
+      "day": 6,
+      "taxonomy_repair": true
+    },
+    {
+      "name": "Taxonomy diagnostic / RF historical Wednesday",
+      "model": "historical_train2022",
+      "day": 2,
+      "taxonomy_repair": true
+    },
+    {
+      "name": "Taxonomy diagnostic / RF prospective Wednesday",
+      "model": "prospective_frozen20261130",
+      "day": 2,
+      "begin": "2026-12-03 00:00:00+00:00",
+      "taxonomy_repair": true
+    }
+  ],
+  "fee_schedule": "fixed 10/30bps one-way by lagged weekly rank; no funding/borrow",
+  "interpretation": "Frozen-rule retrospective replay. No pre-decline prediction log was found; do not backdate these predictions into the forward ledger.",
+  "endpoint": "mark to market at last real close, allow rule-driven endpoint trades; no forced liquidation, no next-day return assumed",
+  "prospective_start": "Cold-start at declared first Wednesday execution. Sunday arm waits for its next calendar date; cash is not a successful market prediction."
+}

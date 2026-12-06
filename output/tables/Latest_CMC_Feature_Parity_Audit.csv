@@ -1,0 +1,9 @@
+feature,matched_rows,max_abs_difference,nan_pattern_match
+return_1w,6901,0.0,True
+return_3w,6901,0.0,True
+return_12w,6901,0.0,True
+return_26w,6901,0.0,True
+volatility_60d,6901,0.0,True
+log_volume_30d,6901,0.0,True
+log_weekly_market_cap,6901,0.0,True
+market_cap_change_4w,6901,0.0,True
