@@ -1,0 +1,306 @@
+{
+  "source_slides": "https://docs.google.com/presentation/d/1jxA2xvry-sGBkllItqFjl2wCu-uzpyCddy36fr6U-k0/edit",
+  "slide_numbers": [
+    14,
+    15,
+    16,
+    17
+  ],
+  "rule_grid": {
+    "basis": "gross",
+    "rows": [
+      [
+        "Unit",
+        "EW",
+        "MOM",
+        "IVOL",
+        "VW"
+      ],
+      [
+        "Days",
+        "J1/S0/K5; Momentum; tails 10%\nSharpe 1.22; IC -0.002\nCAGR +42.3%; MDD -23.4%",
+        "J3/S1/K3; Reversal; tails 20%\nSharpe 0.91; IC 0.010\nCAGR +58.9%; MDD -49.6%",
+        "J1/S0/K5; Momentum; tails 10%\nSharpe 0.98; IC -0.002\nCAGR +27.0%; MDD -27.9%",
+        "J1/S1/K3; Reversal; tails 10%\nSharpe 0.78; IC 0.018\nCAGR +24.8%; MDD -32.2%"
+      ],
+      [
+        "Weeks",
+        "J1/S1/K8; Momentum; tails 20%\nSharpe 2.38; IC 0.125\nCAGR +55.9%; MDD -14.7%",
+        "J1/S1/K8; Momentum; tails 20%\nSharpe 1.62; IC 0.125\nCAGR +40.8%; MDD -21.6%",
+        "J1/S1/K8; Momentum; tails 20%\nSharpe 2.05; IC 0.125\nCAGR +58.8%; MDD -15.5%",
+        "J2/S0/K2; Momentum; tails 20%\nSharpe 1.63; IC 0.043\nCAGR +52.9%; MDD -19.4%"
+      ],
+      [
+        "Months",
+        "J6/S0/K3; Reversal; tails 10%\nSharpe 1.43; IC -0.011\nCAGR +66.1%; MDD -29.5%",
+        "J6/S1/K1; Reversal; tails 10%\nSharpe 1.28; IC -0.055\nCAGR +89.6%; MDD -37.9%",
+        "J6/S0/K3; Reversal; tails 10%\nSharpe 1.12; IC -0.011\nCAGR +43.6%; MDD -30.6%",
+        "J12/S0/K1; Momentum; tails 10%\nSharpe 1.10; IC 0.115\nCAGR +40.2%; MDD -29.0%"
+      ]
+    ]
+  },
+  "ML_equal_weight": {
+    "basis": "gross",
+    "rows": [
+      [
+        "Model",
+        "Cum%",
+        "CAGR%",
+        "MDD%",
+        "Sharpe",
+        "IC"
+      ],
+      [
+        "BTC Benchmark",
+        "-18.9",
+        "-9.9",
+        "-53.1",
+        "-0.02",
+        "-"
+      ],
+      [
+        "Linear",
+        "76.3",
+        "32.8",
+        "-30.9",
+        "1.09",
+        "0.092"
+      ],
+      [
+        "Ridge",
+        "76.6",
+        "32.9",
+        "-32.0",
+        "1.09",
+        "0.091"
+      ],
+      [
+        "LASSO",
+        "50.0",
+        "22.5",
+        "-27.2",
+        "0.86",
+        "0.085"
+      ],
+      [
+        "Tree",
+        "64.0",
+        "28.1",
+        "-19.7",
+        "1.03",
+        "0.090"
+      ],
+      [
+        "Forest",
+        "91.0",
+        "38.2",
+        "-35.2",
+        "1.16",
+        "0.130"
+      ],
+      [
+        "XGBoost",
+        "137.9",
+        "54.2",
+        "-26.0",
+        "1.54",
+        "0.125"
+      ],
+      [
+        "LightGBM",
+        "138.1",
+        "54.3",
+        "-21.6",
+        "1.53",
+        "0.127"
+      ]
+    ]
+  },
+  "ML_weighting_Sharpe": {
+    "basis": "gross",
+    "rows": [
+      [
+        "Model",
+        "EW",
+        "MOM",
+        "IVOL",
+        "VW"
+      ],
+      [
+        "Linear",
+        "1.09",
+        "0.89",
+        "0.78",
+        "0.54"
+      ],
+      [
+        "Ridge",
+        "1.09",
+        "0.89",
+        "0.79",
+        "0.54"
+      ],
+      [
+        "LASSO",
+        "0.86",
+        "0.61",
+        "0.56",
+        "0.27"
+      ],
+      [
+        "Tree",
+        "1.03",
+        "1.32",
+        "0.69",
+        "-0.27"
+      ],
+      [
+        "Forest",
+        "1.16",
+        "1.06",
+        "1.01",
+        "0.87"
+      ],
+      [
+        "XGBoost",
+        "1.54",
+        "1.33",
+        "1.47",
+        "0.82"
+      ],
+      [
+        "LightGBM",
+        "1.53",
+        "1.32",
+        "1.42",
+        "1.16"
+      ]
+    ]
+  },
+  "exit_families": {
+    "rows": [
+      [
+        "Family",
+        "Settings",
+        "Description"
+      ],
+      [
+        "Partial profit + trailing",
+        81,
+        "Sell 25% at +2/3/4R; manage remainder with a trailing stop."
+      ],
+      [
+        "Fixed stop + full target",
+        9,
+        "3 initial stops (1/2/3R) x 3 targets (+2/3/4R); exit all on first trigger."
+      ],
+      [
+        "Trailing only",
+        9,
+        "Stop 1/2/3R; activate at +2R; trailing gap 1.5/2.5/3.5 volatility units."
+      ],
+      [
+        "Entry-price protection",
+        2,
+        "Start with 2R stop; move stop to entry after +1R or +2R."
+      ],
+      [
+        "Indicator exit",
+        2,
+        "Adverse MA20 crossing or MACD reversal; retain 2R stop."
+      ],
+      [
+        "Time exit",
+        2,
+        "Close at 7 or 14 days; retain 2R stop."
+      ],
+      [
+        "Stop only",
+        1,
+        "Exit at -2R; no profit target."
+      ],
+      [
+        "Early 50% + tightening",
+        1,
+        "Sell half at +2R; trail after +1.5R and tighten on indicator weakness."
+      ],
+      [
+        "Baseline",
+        1,
+        "No extra price exit; scheduled portfolio rebalancing only."
+      ]
+    ]
+  },
+  "selected_exit_results": {
+    "basis": "after assumed fees; no funding/borrow",
+    "signal": "RF EW",
+    "weekday": "Sunday",
+    "rows": [
+      [
+        "Exit rule",
+        "Annual return",
+        "Maximum drawdown"
+      ],
+      [
+        "Baseline: scheduled rebalance",
+        "30.02%",
+        "-36.54%"
+      ],
+      [
+        "Stop at a 2R loss",
+        "37.96%",
+        "-28.00%"
+      ],
+      [
+        "Stop -2R; take all profit +3R",
+        "22.60%",
+        "-29.21%"
+      ],
+      [
+        "2R stop + volatility trailing",
+        "29.85%",
+        "-28.51%"
+      ],
+      [
+        "Take 25% at +3R; trail the rest",
+        "24.89%",
+        "-28.35%"
+      ],
+      [
+        "Move stop to entry after +1R",
+        "20.98%",
+        "-29.44%"
+      ],
+      [
+        "Move stop to entry after +2R",
+        "35.56%",
+        "-27.92%"
+      ],
+      [
+        "20-day average reversal exit",
+        "27.38%",
+        "-16.96%"
+      ],
+      [
+        "MACD reversal exit",
+        "30.23%",
+        "-27.03%"
+      ],
+      [
+        "Close at age 7 days",
+        "0.23%",
+        "-32.79%"
+      ],
+      [
+        "Close at age 14 days",
+        "12.80%",
+        "-33.58%"
+      ],
+      [
+        "Take 50% at +2R; tighter trail",
+        "6.62%",
+        "-30.39%"
+      ]
+    ]
+  }
+}

@@ -65,17 +65,131 @@ The following results use the **same two-year test**. All returns are **gross**.
 - Baseline rule/model returns precede fees, spread, slippage, financing and borrow costs. Later execution extensions separately report returns after fixed assumed fees, excluding funding/borrow; those are not verified executable returns. Coin-level IVOL weighting is distinct from portfolio-level risk scaling.
 - The next step is to resolve coverage/terminal-quote and execution gaps, freeze a genuinely later evaluation, and assess cost and crash sensitivity. Gross reference-price returns are not established executable alpha.
 
-### 1.7 Presentation synthesis: four research slides
+### 1.7 Four-slide results: tables and explanations
 
-The complete report now includes **Appendix G (pages 65-68)**, with a matching four-page addition to the short overview. It consolidates my [four research slides](https://docs.google.com/presentation/d/1jxA2xvry-sGBkllItqFjl2wCu-uzpyCddy36fr6U-k0/edit) into readable methods, result tables and findings:
+These tables reproduce the results shown on my [research slides 14-17](https://docs.google.com/presentation/d/1jxA2xvry-sGBkllItqFjl2wCu-uzpyCddy36fr6U-k0/edit), using the same labels and displayed precision. The underlying CSVs retain full precision. The complete report contains the same tables in **Appendix G, pages 65-68**; the short overview includes the same four-page synthesis.
 
-- **Rule grid:** 124 J/S/K timings × 4 weights × 2 directions × 3 constructions = **2,976 combinations**. J means the past-return lookback used to rank coins. The displayed weekly EW leader J1/S1/K8 has Sharpe **2.38**, CAGR **55.91%**, and MDD **-14.67%**; it has only twelve complete holding cycles.
-- **ML:** 7 families × 12 horizons × 4 weights = **336 combinations**, of which 312 completed. All 28 displayed one-week model/weight cases completed. XGBoost EW leads Sharpe (**1.54**); LightGBM EW slightly leads CAGR (**54.31%**); Random Forest has the highest rank IC (**0.130**). EW leads six of seven families on Sharpe. Weight caps and shrinkage toward EW are proposed extensions, not completed optimization tests.
-- **Execution:** 108 settings in nine exit families × 2 signal books × 7 weekdays = **1,512 complete paths**. Extra entry filters, weights, portfolio controls and triple-barrier filtering are separate experiments.
-- **Same-calendar exit comparison:** RF/EW's 2R stop improves assumed-fee CAGR **30.02% → 37.96%**, and MDD **-36.54% → -28.00%**. The MA20 exit gives **-16.96% MDD** at **27.38% CAGR**. Early 50% profit-taking leaves **6.62% CAGR**. The separate triple-barrier filter reduces CAGR **35.17% → 26.07%**.
-- **Comparison basis:** BTC is the benchmark. Rule/ML tables are gross; execution tables use fixed assumed fees and exclude funding/borrow. Full-grid historical leaders are distinct from the same-calendar illustration and from validation-selected choices.
+#### 1.7.1 Formation strategies: 2,976 combinations (slide 14)
 
-Rebuild only this synthesis from saved CSVs with `python scripts/update_presentation_synthesis.py` (requires `reportlab` and `pypdf`). No model fitting or API calls are performed.
+**124 J/S/K timings × 4 weights × 2 directions × 3 constructions = 2,976 combinations.** The three constructions are cross-sectional tails of 10% or 20%, and time-series momentum. Train/validation/test are evaluations of the same grid, not three times as many distinct strategies.
+
+- **J = lookback:** the past-return window used to rank coins. **S = skip:** the gap after the lookback. **K = holding / main rebalancing interval.** In the weekly row, J1/S1/K8 means look back one week, skip one week and hold eight weeks.
+- **Momentum:** long winners, short losers. **Reversal:** long losers, short winners, at the tail percentage printed in each cell.
+- **Rows = J/S/K time units; columns = portfolio weights.** EW = equal weight; MOM = signal strength; IVOL = inverse volatility; VW = latest available weekly market cap. The historical candidate universe refreshes monthly.
+
+**Gross results; each cell is the highest observed test Sharpe within that cross-sectional unit/weight group.** These are descriptive historical leaders, not new validation selections.
+
+| Unit | EW | MOM | IVOL | VW |
+| --- | --- | --- | --- | --- |
+| Days | J1/S0/K5; Momentum; tails 10%<br>Sharpe 1.22; IC -0.002<br>CAGR +42.3%; MDD -23.4% | J3/S1/K3; Reversal; tails 20%<br>Sharpe 0.91; IC 0.010<br>CAGR +58.9%; MDD -49.6% | J1/S0/K5; Momentum; tails 10%<br>Sharpe 0.98; IC -0.002<br>CAGR +27.0%; MDD -27.9% | J1/S1/K3; Reversal; tails 10%<br>Sharpe 0.78; IC 0.018<br>CAGR +24.8%; MDD -32.2% |
+| Weeks | J1/S1/K8; Momentum; tails 20%<br>Sharpe 2.38; IC 0.125<br>CAGR +55.9%; MDD -14.7% | J1/S1/K8; Momentum; tails 20%<br>Sharpe 1.62; IC 0.125<br>CAGR +40.8%; MDD -21.6% | J1/S1/K8; Momentum; tails 20%<br>Sharpe 2.05; IC 0.125<br>CAGR +58.8%; MDD -15.5% | J2/S0/K2; Momentum; tails 20%<br>Sharpe 1.63; IC 0.043<br>CAGR +52.9%; MDD -19.4% |
+| Months | J6/S0/K3; Reversal; tails 10%<br>Sharpe 1.43; IC -0.011<br>CAGR +66.1%; MDD -29.5% | J6/S1/K1; Reversal; tails 10%<br>Sharpe 1.28; IC -0.055<br>CAGR +89.6%; MDD -37.9% | J6/S0/K3; Reversal; tails 10%<br>Sharpe 1.12; IC -0.011<br>CAGR +43.6%; MDD -30.6% | J12/S0/K1; Momentum; tails 10%<br>Sharpe 1.10; IC 0.115<br>CAGR +40.2%; MDD -29.0% |
+
+**Finding:** Weekly EW momentum J1/S1/K8 has Sharpe **2.38**, CAGR **55.9%** and MDD **-14.7%**, based on only twelve complete holding cycles. Daily and monthly winners use different directions and settings. Timing and weighting matter together; no single combination dominates every horizon.
+
+#### 1.7.2 Prediction and weighting: 336 ML combinations (slide 15)
+
+**7 model families × 12 prediction/holding horizons × 4 weights = 336 combinations** (312 complete, 24 missing-held-quote failures). All 28 one-week model/weight cases displayed below completed.
+
+**5 + 2 + 2:** train 13 Nov 2017-13 Nov 2022; validation 13 Nov 2022-13 Nov 2024; test 13 Nov 2024-13 Nov 2026 (UTC, end excluded).
+
+**8 lagged market features → Predict ranks → Choose long / short → Allocate weights.**
+
+- **1-week return:** recent price momentum.
+- **3-week return:** short-term price trend.
+- **12-week return:** medium-term price trend.
+- **26-week return:** longer-term price trend.
+- **60-day volatility:** variability of daily returns.
+- **Log 30-day median volume:** trading liquidity.
+- **Log weekly market cap:** coin size.
+- **4-week market-cap change:** change in size.
+
+The model predicts next-week relative ranks, not calibrated percentage returns. Buy the top 10%, short the bottom 10%, then apply the weight rule. Tree = Decision Tree; Forest = Random Forest; Linear = Linear Regression. Direction and weights are construction rules, not additional model features.
+
+**Equal-weight results — gross; BTC buy-and-hold is the benchmark.** Cum% is the full test-period cumulative return; CAGR% is annualized; MDD% is the largest peak-to-trough loss. Sharpe uses daily mean/std × sqrt(365), without subtracting a risk-free rate. IC is mean weekly cross-sectional Spearman rank correlation; it is not applicable to BTC.
+
+| Model | Cum% | CAGR% | MDD% | Sharpe | IC |
+| --- | --- | --- | --- | --- | --- |
+| BTC Benchmark | -18.9 | -9.9 | -53.1 | -0.02 | - |
+| Linear | 76.3 | 32.8 | -30.9 | 1.09 | 0.092 |
+| Ridge | 76.6 | 32.9 | -32.0 | 1.09 | 0.091 |
+| LASSO | 50.0 | 22.5 | -27.2 | 0.86 | 0.085 |
+| Tree | 64.0 | 28.1 | -19.7 | 1.03 | 0.090 |
+| Forest | 91.0 | 38.2 | -35.2 | 1.16 | 0.130 |
+| XGBoost | 137.9 | 54.2 | -26.0 | 1.54 | 0.125 |
+| LightGBM | 138.1 | 54.3 | -21.6 | 1.53 | 0.127 |
+
+**Weekly models: Sharpe by weighting — gross.**
+
+| Model | EW | MOM | IVOL | VW |
+| --- | --- | --- | --- | --- |
+| Linear | 1.09 | 0.89 | 0.78 | 0.54 |
+| Ridge | 1.09 | 0.89 | 0.79 | 0.54 |
+| LASSO | 0.86 | 0.61 | 0.56 | 0.27 |
+| Tree | 1.03 | 1.32 | 0.69 | -0.27 |
+| Forest | 1.16 | 1.06 | 1.01 | 0.87 |
+| XGBoost | 1.54 | 1.33 | 1.47 | 0.82 |
+| LightGBM | 1.53 | 1.32 | 1.42 | 1.16 |
+
+**Finding:** XGBoost has the highest EW Sharpe (**1.54**); LightGBM slightly leads cumulative return (**138.1%**) and CAGR (**54.3%**). Forest has the highest IC (**0.130**). Better ranking and better trading performance are different questions.
+
+**Why does EW lead six of seven models?** Simpler weights may limit noisy allocations and concentration. This is a hypothesis, not an established cause; EW does not always maximize return. Tree is the exception: MOM Sharpe **1.32**, versus **1.03** for EW. Our alternative weights are heuristic rules, **not Markowitz optimization**. Proposed extension: test concentration caps and shrink weights toward EW, selecting those parameters on validation. Reference: [DeMiguel, Garlappi and Uppal, RFS (2009)](https://doi.org/10.1093/rfs/hhm075).
+
+#### 1.7.3 Entry, sizing and execution: 1,512 paths (slide 16)
+
+**108 exit settings in nine families × 2 signal books × 7 weekdays = 1,512 complete paths.** Families are categories of the settings, not another multiplier.
+
+- **Signal A:** Random Forest predicts next-week ranks; long top 10%, short bottom 10%; equal weight within each side.
+- **Signal B:** 75% momentum + 25% low-volatility blend, equal weighted; allow entry when BTC's 28-day return is positive.
+- **Execution:** compare Monday-Sunday weekly signal calendars, trade at the following close; monthly candidate-universe lock.
+
+| Family | Settings | Description |
+| --- | --- | --- |
+| Partial profit + trailing | 81 | Sell 25% at +2/3/4R; manage remainder with a trailing stop. |
+| Fixed stop + full target | 9 | 3 initial stops (1/2/3R) x 3 targets (+2/3/4R); exit all on first trigger. |
+| Trailing only | 9 | Stop 1/2/3R; activate at +2R; trailing gap 1.5/2.5/3.5 volatility units. |
+| Entry-price protection | 2 | Start with 2R stop; move stop to entry after +1R or +2R. |
+| Indicator exit | 2 | Adverse MA20 crossing or MACD reversal; retain 2R stop. |
+| Time exit | 2 | Close at 7 or 14 days; retain 2R stop. |
+| Stop only | 1 | Exit at -2R; no profit target. |
+| Early 50% + tightening | 1 | Sell half at +2R; trail after +1.5R and tighten on indicator weakness. |
+| Baseline | 1 | No extra price exit; scheduled portfolio rebalancing only. |
+
+**81 partial + trailing settings** = 3 stop distances × 3 partial-profit thresholds × 3 trailing activation thresholds × 3 trailing distances. On the slide, dynamic stops combine **9 + 2 = 11**; partial exits combine **81 + 1 = 82**; trend/time exits combine **2 + 2 = 4**. Together with fixed stop-only (1), full profit exits (9), and baseline (1), these total **108**.
+
+**Additional tests, separate from the 1,512:** entry signals (raw/risk-adjusted momentum and Bitcoin trend votes); coin confirmation (long above MA20 with RSI 50-75, short below MA20 with RSI 25-50); four weighting rules; a 10% portfolio drawdown brake followed by 14 days in cash; seven-day re-entry cooldown; and triple-barrier trade filtering.
+
+#### 1.7.4 Selected exit-rule results: return vs. drawdown (slide 17)
+
+**Same Random Forest, equal weights and rebalance day; only exits change.** This illustration uses the Sunday calendar and Nov 2024-Nov 2026 window. It is **not** the ranking of all 1,512 paths. Returns below include fixed assumed trading fees; they are distinct from the gross results above.
+
+| Exit rule | Annual return | Maximum drawdown |
+| --- | --- | --- |
+| Baseline: scheduled rebalance | 30.02% | -36.54% |
+| Stop at a 2R loss | 37.96% | -28.00% |
+| Stop -2R; take all profit +3R | 22.60% | -29.21% |
+| 2R stop + volatility trailing | 29.85% | -28.51% |
+| Take 25% at +3R; trail the rest | 24.89% | -28.35% |
+| Move stop to entry after +1R | 20.98% | -29.44% |
+| Move stop to entry after +2R | 35.56% | -27.92% |
+| 20-day average reversal exit | 27.38% | -16.96% |
+| MACD reversal exit | 30.23% | -27.03% |
+| Close at age 7 days | 0.23% | -32.79% |
+| Close at age 14 days | 12.80% | -33.58% |
+| Take 50% at +2R; tighter trail | 6.62% | -30.39% |
+
+**Main findings:**
+
+- A **2R stop** improves return and drawdown: **37.96% annual return**, **-28.00% MDD**, versus baseline **30.02%** and **-36.54%**.
+- The **MA20 exit** offers the shallowest drawdown shown (**-16.96%**) but lower annual return (**27.38%**).
+- **Early 50% profit-taking** leaves **6.62%** annual return: protection can sacrifice upside.
+- In a **separate matched triple-barrier experiment**, the trade filter lowers CAGR **35.17% → 26.07%**. That result concerns the filter, not every use of triple barriers.
+
+**What is R?** Here R is a volatility risk unit fixed at entry: clip(28-day daily volatility × sqrt(7), 3%, 12%). For a long entered at $100 with 1R = 5%, a -2R stop is $90, a +2R gain is $110, and a +3R target is $115. This use of R differs from the portfolio-rebalance symbol elsewhere in the notebook. Triggers execute next close; gaps may exceed stops, and entry-price protection does not cover fees.
+
+**Basis and selection:** one-way fee assumptions are 10 bp for rank ≤20 and 30 bp otherwise/unknown, excluding funding and borrowing. These are CMC reference-price simulations, not verified executable fills. Validation-selected strategies remain separately identified in the earlier report; descriptive historical grid winners and the same-calendar exit comparison do not replace them. Full-grid highest CAGR is RF Wednesday baseline (**42.31%**); highest Sharpe is the Saturday blend/BTC-gated trailing rule (**1.38**, CAGR **20.54%**, MDD **-11.37%**).
+
+Rebuild the report synthesis and this README section from saved CSVs with `python scripts/update_presentation_synthesis.py`. It performs no fitting or API requests. [Shared rounded table export](output/tables/Presentation_Synthesis_Tables.json).
 
 ## 2. Reports, notebooks and full results
 

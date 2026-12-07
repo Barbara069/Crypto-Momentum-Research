@@ -25,8 +25,8 @@
   "sha256": {
     "02_CMC_Momentum_Research.ipynb": "972d63a442d3f46a1b8baf19038d4e4d105b6e56243972fc83b1be4223888d25",
     "01_CMC_Data_Pipeline.ipynb": "e094935c0c1f973319249e590ec242c5cb9bdae8135ca21ad496cd8ba260a651",
-    "Crypto_Momentum_Research_Summary.pdf": "314f63bc994a840cbf61550031a991cfc90ab991396f9734437881ebf4897bff",
-    "Presentation_Overview.pdf": "2b0f693fa6028c96ab0e32ac3a058d1774bf0a4abc1e8c4e249aa34ba25b506e"
+    "Crypto_Momentum_Research_Summary.pdf": "87034c23f4516c888b3cf52824f08b5623d17b244e24ab52a2682fa610911c8d",
+    "Presentation_Overview.pdf": "d6db120690991d6ff17537ab41ffeb397673d27c8e048dd0d0a4b6517564ea91"
   },
   "layout_revision": {
     "previous_pages": 91,
@@ -146,6 +146,8 @@
     "execution_paths": 1512,
     "models_refit": false,
     "prior_pages_preserved": true,
+    "slide_rounding_synchronized": true,
+    "shared_table_export": "output/tables/Presentation_Synthesis_Tables.json",
     "sources": [
       "output/tables/Rule_Strategies_Metrics_and_IC.csv",
       "output/tables/All_Model_Holding_Weight_Refresh_Results.csv",
@@ -164,13 +166,18 @@
         "new_pages": 4,
         "total_pages": 31,
         "content_streams_preserved": true
-      }
+      },
+      "repeat_run_does_not_duplicate_pages": true,
+      "README_all_shared_table_cells_match": true,
+      "live_slide_numeric_values_checked": 139,
+      "live_slide_numeric_mismatches": 0
     },
     "source_sha256": {
       "output/tables/Rule_Strategies_Metrics_and_IC.csv": "fd2026c881b844b1a71ed3de9f45d3b80f361948dc76ee87f168adf516077248",
       "output/tables/All_Model_Holding_Weight_Refresh_Results.csv": "d0f57eed7995a4d361f835b3c8d8b6799586c43d6e58f5105676e8c0e2fa8999",
       "output/tables/ML_All_Horizons_IC_Summary.csv": "263ac97572007594fb380c82671cee4920efad2d9231cfe7d61a98be2aee236d",
       "output/tables/Weekday_Exit_All_Strategies.csv": "4d26b541e364ba679e88ce7dbcc717246fa7115f0e0db57c97be75ee8c6ea17a"
-    }
+    },
+    "table_sha256": "88f4cdf470501d7bc918091bd9ffa1f22534124eecf25e90763b557f9f9e3567"
   }
 }
