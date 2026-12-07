@@ -62,8 +62,20 @@ The following results use the **same two-year test**. All returns are **gross**.
 
 - **A general robust pure-momentum premium is not established.** Performance depends on horizon, weighting and construction; multivariate models combine momentum with size, liquidity and volatility information.
 - Missing historical constituents, delisting/migration continuity, original numeric vintage and executable short borrowing remain unverified. **Q** means a missing held quote stopped a path—not zero return or proof of bankruptcy. **X** means exhausted NAV. Failed outcomes are not fabricated or silently repaired.
-- All reported returns precede fees, spread, slippage, financing and borrow costs. Coin-level IVOL weighting is tested; calibrated costs and portfolio-level risk scaling remain deferred until the baseline and historical universe are reproducible.
+- Baseline rule/model returns precede fees, spread, slippage, financing and borrow costs. Later execution extensions separately report returns after fixed assumed fees, excluding funding/borrow; those are not verified executable returns. Coin-level IVOL weighting is distinct from portfolio-level risk scaling.
 - The next step is to resolve coverage/terminal-quote and execution gaps, freeze a genuinely later evaluation, and assess cost and crash sensitivity. Gross reference-price returns are not established executable alpha.
+
+### 1.7 Presentation synthesis: four research slides
+
+The complete report now includes **Appendix G (pages 65-68)**, with a matching four-page addition to the short overview. It consolidates my [four research slides](https://docs.google.com/presentation/d/1jxA2xvry-sGBkllItqFjl2wCu-uzpyCddy36fr6U-k0/edit) into readable methods, result tables and findings:
+
+- **Rule grid:** 124 J/S/K timings × 4 weights × 2 directions × 3 constructions = **2,976 combinations**. J means the past-return lookback used to rank coins. The displayed weekly EW leader J1/S1/K8 has Sharpe **2.38**, CAGR **55.91%**, and MDD **-14.67%**; it has only twelve complete holding cycles.
+- **ML:** 7 families × 12 horizons × 4 weights = **336 combinations**, of which 312 completed. All 28 displayed one-week model/weight cases completed. XGBoost EW leads Sharpe (**1.54**); LightGBM EW slightly leads CAGR (**54.31%**); Random Forest has the highest rank IC (**0.130**). EW leads six of seven families on Sharpe. Weight caps and shrinkage toward EW are proposed extensions, not completed optimization tests.
+- **Execution:** 108 settings in nine exit families × 2 signal books × 7 weekdays = **1,512 complete paths**. Extra entry filters, weights, portfolio controls and triple-barrier filtering are separate experiments.
+- **Same-calendar exit comparison:** RF/EW's 2R stop improves assumed-fee CAGR **30.02% → 37.96%**, and MDD **-36.54% → -28.00%**. The MA20 exit gives **-16.96% MDD** at **27.38% CAGR**. Early 50% profit-taking leaves **6.62% CAGR**. The separate triple-barrier filter reduces CAGR **35.17% → 26.07%**.
+- **Comparison basis:** BTC is the benchmark. Rule/ML tables are gross; execution tables use fixed assumed fees and exclude funding/borrow. Full-grid historical leaders are distinct from the same-calendar illustration and from validation-selected choices.
+
+Rebuild only this synthesis from saved CSVs with `python scripts/update_presentation_synthesis.py` (requires `reportlab` and `pypdf`). No model fitting or API calls are performed.
 
 ## 2. Reports, notebooks and full results
 
